@@ -216,7 +216,7 @@ def score_finalists(rows: list[dict], rounds: int, weights: dict) -> None:
         success_rate = len(successes) / rounds if rounds else 0.0
         latency_score = max(0.0, 100.0 * (1.0 - median_tls / 500.0)) if median_tls is not None else 0.0
         stability_score = max(0.0, 100.0 * (1.0 - min(1.0, relative_mad))) if speeds else 0.0
-        speed_score = min(100.0, median_speed / 10.0 * 100.0) if speeds else 0.0
+        speed_score = min(100.0, median_speed / 20.0 * 100.0) if speeds else 0.0
         total = (
             success_rate * 100.0 * weights["success_rate"]
             + latency_score * weights["latency"]
@@ -383,7 +383,7 @@ def main() -> int:
     def preliminary_score(row: dict) -> float:
         speed = float(row["stage2"].get("download_mbps", 0.0))
         tls = float(row["stage2"].get("tls_ms") or row["stage1"].get("tls_ms") or 9999)
-        speed_score = min(100.0, speed / 10.0 * 100.0)
+        speed_score = min(100.0, speed / 20.0 * 100.0)
         latency_score = max(0.0, 100.0 * (1.0 - tls / 500.0))
         return speed_score * 0.75 + latency_score * 0.25
 
