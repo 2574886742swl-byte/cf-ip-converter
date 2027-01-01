@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output
 | 分类 | 条数 | 直链 |
 |---|---:|---|
 | 亚洲精选 · 每地区最多 15 条 | 40 | [asia.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/asia.txt) |
-| 全球均衡 · 每地区最多 5 条 | 43 | [world.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/world.txt) |
+| 全球均衡 · 每地区最多 5 条 | 31 | [world.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/world.txt) |
 
 ## 综合榜与完整列表
 
@@ -43,24 +43,19 @@ https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output
 | 混合推荐 · 前十加地区代表 | 30 | [mix.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/mix.txt) |
 | 综合前十 · 分散网段 | 10 | [top10.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/top10.txt) |
 | 综合前 30 · 按分数排序 | 30 | [top30.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/top30.txt) |
-| 本轮全部合格条目 | 1098 | [all.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/all.txt) |
+| 本轮全部合格条目 | 190 | [all.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/all.txt) |
 
 ## 按接入地区
 
 | 分类 | 条数 | 直链 |
 |---|---:|---|
 | 香港 | 10 | [HK.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/HK.txt) |
-| 台湾 | 4 | [TW.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/TW.txt) |
+| 台湾 | 3 | [TW.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/TW.txt) |
 | 日本 | 10 | [JP.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/JP.txt) |
 | 新加坡 | 10 | [SG.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/SG.txt) |
-| 韩国 | 10 | [KR.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/KR.txt) |
+| 韩国 | 7 | [KR.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/KR.txt) |
 | 美国 | 10 | [US.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/US.txt) |
-| 英国 | 10 | [GB.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/GB.txt) |
-| 德国 | 10 | [DE.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/DE.txt) |
-| 澳大利亚 | 3 | [AU.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/AU.txt) |
-| 荷兰 | 2 | [NL.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/NL.txt) |
-| 法国 | 1 | [FR.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/FR.txt) |
-| 阿曼 | 1 | [OM.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/OM.txt) |
-| 印度 | 2 | [IN.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/IN.txt) |
+| 英国 | 3 | [GB.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/GB.txt) |
+| 德国 | 1 | [DE.txt](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/DE.txt) |
 
 空分类不发布。使用仓库内的新版发布脚本时，目录随列表更新。若仍使用旧版，请以 TXT 文件的实际内容为准。
