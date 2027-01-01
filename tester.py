@@ -129,9 +129,9 @@ def score_results(rows: list[dict], rounds: int) -> None:
         median_speed = statistics.median(speeds) if speeds else 0.0
         jitter = statistics.median([abs(x - median_latency) for x in latencies]) if latencies else None
         # Scores are bounded and comparable within this test batch.
-        latency_score = max(0.0, 100.0 * (1.0 - (median_latency or 10_000) / 1500.0))
-        stability_score = max(0.0, 100.0 * (1.0 - (jitter or 0.0) / 500.0))
-        speed_score = min(100.0, median_speed / 20.0 * 100.0)
+        latency_score = max(0.0, 100.0 * (1.0 - median_latency / 1500.0)) if median_latency is not None else 0.0
+        stability_score = max(0.0, 100.0 * (1.0 - jitter / 500.0)) if jitter is not None else 0.0
+        speed_score = min(100.0, median_speed / 20.0 * 100.0) if successes else 0.0
         total = rate * 35 + latency_score * 0.25 + stability_score * 0.25 + speed_score * 0.15
         row.update({
             "success_rate": round(rate, 4),
