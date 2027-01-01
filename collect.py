@@ -232,6 +232,12 @@ def main() -> int:
         f'({len(registered_sources)} registered; {len(disabled_sources)} disabled).'
     )
     print(f"Collection completed in {payload['elapsed_seconds']} seconds.")
+    failed_or_empty = [item for item in results if not item["ok"] or not item["count"]]
+    if failed_or_empty:
+        print("Sources with errors or no usable IPv4:port entries:")
+        for item in failed_or_empty:
+            detail = item["error"] or "no valid IPv4:port records parsed"
+            print(f'  {item["id"]}: {detail}')
     if not records:
         print("No records collected; refusing to publish an empty list.", file=sys.stderr)
         return 1
