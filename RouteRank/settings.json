@@ -1,0 +1,11 @@
+{
+  "quick_bytes": 16384,
+  "quick_workers": 6,
+  "rounds": 3,
+  "bytes": 131072,
+  "workers": 2,
+  "verify": true,
+  "limit": 192,
+  "rotation": 32,
+  "deep": 10
+}

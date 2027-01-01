@@ -1,0 +1,9 @@
+*
+!*.py
+!*.bat
+!settings.json
+!sources.json
+!catalog.json
+!README.md
+!.gitignore
+!.gitattributes
