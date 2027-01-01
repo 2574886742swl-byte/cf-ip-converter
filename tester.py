@@ -250,6 +250,57 @@ def write_rank_file(path: Path, rows: list[dict], field: str, suffix: str) -> No
     )
 
 
+def select_diverse_candidates(rows: list[dict], limit: int) -> list[dict]:
+    """Choose the fastest reachable candidate from each feed first, then round-robin.
+
+    This avoids letting a few very large feeds monopolize the small-download
+    stage. Remaining slots are filled by the fastest unselected endpoints.
+    """
+    ordered = sorted(
+        rows,
+        key=lambda row: row["stage1"].get("tls_ms", float("inf")),
+    )
+    pools: dict[str, list[dict]] = {}
+    for row in ordered:
+        for source_id in row.get("sources", []):
+            pools.setdefault(source_id, []).append(row)
+
+    selected: list[dict] = []
+    selected_keys: set[tuple[str, int]] = set()
+    cursors = {source_id: 0 for source_id in sorted(pools)}
+    source_ids = sorted(pools)
+
+    while len(selected) < limit:
+        added_this_round = False
+        for source_id in source_ids:
+            pool = pools[source_id]
+            cursor = cursors[source_id]
+            while cursor < len(pool):
+                row = pool[cursor]
+                cursor += 1
+                key = (row["ip"], row["port"])
+                if key not in selected_keys:
+                    selected.append(row)
+                    selected_keys.add(key)
+                    added_this_round = True
+                    break
+            cursors[source_id] = cursor
+            if len(selected) >= limit:
+                break
+        if not added_this_round:
+            break
+
+    if len(selected) < limit:
+        for row in ordered:
+            key = (row["ip"], row["port"])
+            if key not in selected_keys:
+                selected.append(row)
+                selected_keys.add(key)
+                if len(selected) >= limit:
+                    break
+    return selected[:limit]
+
+
 def main() -> int:
     config = json.loads(DEFAULT_CONFIG.read_text(encoding="utf-8-sig")) if DEFAULT_CONFIG.exists() else {}
     input_path = ROOT / config.get("input_file", str(DEFAULT_INPUT.relative_to(ROOT)))
@@ -310,7 +361,7 @@ def main() -> int:
 
     reachable = [row for row in rows if row["stage1"].get("ok")]
     reachable.sort(key=lambda r: r["stage1"].get("tls_ms", float("inf")))
-    stage2_rows = reachable[:stage2_count]
+    stage2_rows = select_diverse_candidates(reachable, stage2_count)
     print(
         f"\nStage 1 result: {len(reachable)}/{len(rows)} reachable; "
         f"Stage 2 candidates: {len(stage2_rows)}"
