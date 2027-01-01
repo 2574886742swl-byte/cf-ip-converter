@@ -1,12 +1,13 @@
 {
   "version": 3,
-  "description": "Comprehensive Cloudflare IPv4 candidate registry based on BestCF's current BestIP directory plus separately identified independent feeds. Regional and carrier-specific lists are retained; duplicates are merged during collection while source provenance is preserved.",
+  "description": "Comprehensive Cloudflare IPv4 candidate registry based on the current BestCF.pages.dev BestIP navigation and additional feeds still documented by the BestCF GitHub README. Regional and carrier-specific lists are retained; duplicates are merged during collection while provenance is preserved.",
   "policy": {
     "objective": "Discover as many useful globally distributed Cloudflare IPv4 candidates as practical, then rank them using measurements from the user's own network.",
     "regions": "All available regions; region tags come from the feed and are hints, not verified geolocation.",
     "carriers": "Carrier-specific source tags are retained as provenance; they do not replace testing on each actual carrier network.",
     "deduplication": "Merge identical IPv4:port endpoints but preserve every contributing source and its metadata.",
-    "excluded_from_default_pool": "Random feeds, WARP/MASQUE pools, unverified payloads, and unavailable feeds remain in the registry but are disabled."
+    "excluded_from_default_pool": "Random feeds, WARP/MASQUE pools, unverified payloads, and unavailable feeds remain in the registry but are disabled.",
+    "archived_readme_feeds": "Additional feeds still listed in the BestCF GitHub README are recorded; stale snapshots, malformed HTML responses, or currently unreachable files remain disabled until revalidated."
   },
   "sources": [
     {
@@ -824,6 +825,162 @@
       "isp": "ALL",
       "refresh": "unknown",
       "note": "Separate WARP address pool; not enabled in the standard CF edge test."
+    },
+    {
+      "id": "ircf_ipv4",
+      "name": "IRCF IPv4（BestCF README 标注每4小时）",
+      "url": "https://bestcf.tools12345.com/ircf/ipv4.txt",
+      "default_port": 443,
+      "enabled": true,
+      "group": "supplemental",
+      "region": "ALL",
+      "isp": "ALL",
+      "refresh": "4h",
+      "note": "Listed in the BestCF GitHub README; live text response is IPv4:port lines."
+    },
+    {
+      "id": "luoli_all_legacy",
+      "name": "LuoLi 全量（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/luoli/all.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "ALL",
+      "isp": "ALL",
+      "refresh": "1h",
+      "note": "The fetched list header showed 10-15 02:33 on Jan 1 2027; paused until the feed timestamp is confirmed fresh."
+    },
+    {
+      "id": "s5gy_all_legacy",
+      "name": "S5公益全量（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/s5gy/all.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "ALL",
+      "isp": "ALL",
+      "refresh": "daily",
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+    },
+    {
+      "id": "s5gy_mini_legacy",
+      "name": "S5公益迷你版（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/s5gy/mini.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "ALL",
+      "isp": "ALL",
+      "refresh": "daily",
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+    },
+    {
+      "id": "s5gy_hk_legacy",
+      "name": "S5公益香港 HK（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/s5gy/hk.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "HK",
+      "isp": "ALL",
+      "refresh": "daily",
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+    },
+    {
+      "id": "s5gy_sg_legacy",
+      "name": "S5公益新加坡 SG（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/s5gy/sg.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "SG",
+      "isp": "ALL",
+      "refresh": "daily",
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+    },
+    {
+      "id": "s5gy_jp_legacy",
+      "name": "S5公益日本 JP（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/s5gy/jp.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "JP",
+      "isp": "ALL",
+      "refresh": "daily",
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+    },
+    {
+      "id": "s5gy_us_legacy",
+      "name": "S5公益美国 US（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/s5gy/us.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "US",
+      "isp": "ALL",
+      "refresh": "daily",
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+    },
+    {
+      "id": "cmliu2_legacy",
+      "name": "CMliu2 全量（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/cmliu2/all.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "ALL",
+      "isp": "ALL",
+      "refresh": "30m",
+      "note": "The current response is an HTML error/document body rather than a valid IP:port feed."
+    },
+    {
+      "id": "lajiao_legacy",
+      "name": "Lajiao 全量（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/lajiao/all.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "ALL",
+      "isp": "ALL",
+      "refresh": "daily",
+      "note": "Fetched list header showed 09-13 12:03 on Jan 1 2027; paused because the snapshot appears stale."
+    },
+    {
+      "id": "moistr_legacy",
+      "name": "MoistR 全量（旧 README 补充源）",
+      "url": "https://bestcf.tools12345.com/moistr/all.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "ALL",
+      "isp": "MIXED",
+      "refresh": "unknown",
+      "note": "Fetched list header showed 08-18 00:34 on Jan 1 2027; paused because the snapshot appears stale."
+    },
+    {
+      "id": "senflare_iplist_legacy",
+      "name": "Senflare 单IP列表（旧 README 补充源）",
+      "url": "https://raw.githubusercontent.com/Senflare/Senflare-IP/refs/heads/main/IPlist-Pro.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "ALL",
+      "isp": "ALL",
+      "refresh": "3h",
+      "note": "BestCF GitHub README lists this feed, but the current raw endpoint could not be fetched during this check."
+    },
+    {
+      "id": "senflare_annotated_legacy",
+      "name": "Senflare 带备注列表（旧 README 补充源）",
+      "url": "https://raw.githubusercontent.com/Senflare/Senflare-IP/refs/heads/main/Senflare-Pro.txt",
+      "default_port": 443,
+      "enabled": false,
+      "group": "needs_validation",
+      "region": "ALL",
+      "isp": "ALL",
+      "refresh": "3h",
+      "note": "BestCF GitHub README lists this feed, but the current raw endpoint could not be fetched during this check."
     }
   ]
 }
