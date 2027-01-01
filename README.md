@@ -4,6 +4,10 @@ Cloudflare IP format converter
 
 [**订阅分类目录与直链**](output/README.md) · [RouteRank 源码与运行说明](RouteRank/README.md) · [下载仓库 ZIP](https://github.com/2574886742swl-byte/cf-ip-converter/archive/refs/heads/main.zip)
 
+## Windows 控制台
+
+解压仓库 ZIP，进入 RouteRank 文件夹，双击 **RouteRank.pyw** 即可在浏览器中管理本机任务。需要 Python 3.10+。详见[控制台说明](RouteRank/README.md)。
+
 ## EdgeTunnel 常用订阅
 
 在「自定义优选」中每行填一个地址。日常和备用按 IP 去重，已有这两条就不用重复添加。

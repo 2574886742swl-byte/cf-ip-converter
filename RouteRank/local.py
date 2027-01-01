@@ -101,6 +101,7 @@ def stage(d,name,keys,size,workers):
             except ValueError: pass
     todo=[k for k in keys if k not in results]
     start=time.monotonic()
+    if todo: print(name,len(results),"/",len(keys),flush=True)
     print(name,len(todo),'remaining, requested MB',round(len(todo)*size/1e6,2),flush=True)
     with p.open('a',encoding='utf8') as f, ThreadPoolExecutor(workers) as ex:
         f.write('\n')
@@ -111,7 +112,7 @@ def stage(d,name,keys,size,workers):
                 results[k]=job.result()
                 f.write(json.dumps([k,results[k]])+'\n')
                 f.flush()
-                if len(results)%25==0: print(name,len(results),'/',len(keys),flush=True)
+                if len(results)%5==0 or len(results)==len(keys): print(name,len(results),'/',len(keys),flush=True)
         except KeyboardInterrupt:
             for job in jobs: job.cancel()
             raise

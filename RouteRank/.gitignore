@@ -7,3 +7,6 @@
 !README.md
 !.gitignore
 !.gitattributes
+
+!RouteRank.pyw
+!dashboard.html
