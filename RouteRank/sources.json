@@ -20,7 +20,9 @@
       "region": "ALL",
       "isp": "MIXED",
       "refresh": "30m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "uouin_all",
@@ -32,7 +34,9 @@
       "region": "ALL",
       "isp": "MIXED",
       "refresh": "30m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "mia_ipv4",
@@ -44,7 +48,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "30m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "lzj_all",
@@ -56,7 +62,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "cfyes_ipv4",
@@ -68,7 +76,9 @@
       "region": "ALL",
       "isp": "MIXED",
       "refresh": "30m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "vvhan_ipv4",
@@ -80,7 +90,9 @@
       "region": "ALL",
       "isp": "MIXED",
       "refresh": "30m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "zhixuan_ipv4",
@@ -92,7 +104,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "1h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "mingyu_ipv4",
@@ -104,7 +118,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "1h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "yuanxiawan_cfipv4db",
@@ -116,7 +132,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "30m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "yuanxiawan_ipscan",
@@ -128,7 +146,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "30m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "cmliu_all",
@@ -140,7 +160,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "30m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "cm3_addresses",
@@ -152,7 +174,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "nirevil_ipv4",
@@ -164,7 +188,9 @@
       "region": "ALL",
       "isp": "MIXED",
       "refresh": "daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "cf_ip_screener",
@@ -176,7 +202,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "2x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "fnxa_ipv4",
@@ -188,7 +216,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "cdngogo",
@@ -200,7 +230,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "1h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "burylove_asia",
@@ -212,7 +244,9 @@
       "region": "ASIA",
       "isp": "ALL",
       "refresh": "6h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "bigshark",
@@ -224,7 +258,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "12h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "romaluo",
@@ -236,7 +272,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "12h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "xianyuyimu",
@@ -248,7 +286,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "12h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "ahang_all",
@@ -260,7 +300,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "einsitang_fastips",
@@ -272,7 +314,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "1h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "hubbylei",
@@ -284,7 +328,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "1h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "jiechaocc",
@@ -296,7 +342,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "2h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "lancelot_top400",
@@ -308,7 +356,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块，聚合分档"
     },
     {
       "id": "joname_ipv4",
@@ -320,7 +370,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "4h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng4_wetest",
@@ -332,7 +384,9 @@
       "region": "ALL",
       "isp": "MIXED",
       "refresh": "2h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng_all",
@@ -344,7 +398,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng_mini",
@@ -356,7 +412,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng_hk",
@@ -368,7 +426,9 @@
       "region": "HK",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng_sg",
@@ -380,7 +440,9 @@
       "region": "SG",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng_jp",
@@ -392,7 +454,9 @@
       "region": "JP",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng_kr",
@@ -404,7 +468,9 @@
       "region": "KR",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng_us",
@@ -416,7 +482,9 @@
       "region": "US",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng_tw",
@@ -428,7 +496,9 @@
       "region": "TW",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_all",
@@ -440,7 +510,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_mini",
@@ -452,7 +524,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_hk",
@@ -464,7 +538,9 @@
       "region": "HK",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_de",
@@ -476,7 +552,9 @@
       "region": "DE",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_jp",
@@ -488,7 +566,9 @@
       "region": "JP",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_kr",
@@ -500,7 +580,9 @@
       "region": "KR",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_sg",
@@ -512,7 +594,9 @@
       "region": "SG",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_us",
@@ -524,7 +608,9 @@
       "region": "US",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng2_tw",
@@ -536,7 +622,9 @@
       "region": "TW",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "gslege_speed",
@@ -548,7 +636,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "gslege_sg",
@@ -560,7 +650,9 @@
       "region": "SG",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "gslege_de",
@@ -572,7 +664,9 @@
       "region": "DE",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "gslege_us",
@@ -584,7 +678,9 @@
       "region": "US",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "mjz_unicom",
@@ -596,7 +692,9 @@
       "region": "ALL",
       "isp": "CU",
       "refresh": "45m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "mjz_telecom",
@@ -608,7 +706,9 @@
       "region": "ALL",
       "isp": "CT",
       "refresh": "45m",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "ss_mobile",
@@ -620,7 +720,9 @@
       "region": "ALL",
       "isp": "CMCC",
       "refresh": "daily",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "lz_telecom",
@@ -632,7 +734,9 @@
       "region": "ALL",
       "isp": "CT",
       "refresh": "2h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "lz_unicom",
@@ -644,31 +748,37 @@
       "region": "ALL",
       "isp": "CU",
       "refresh": "2h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "pazzxb_residential",
       "name": "PAzzxb 已验证家宽入口（多地区）",
       "url": "https://raw.githubusercontent.com/PAzzxb/cf-residential-ips/refs/heads/main/%E5%AE%B6%E5%AE%BD%E5%85%A5%E5%8F%A3_%E5%B7%B2%E9%AA%8C%E8%AF%8121.txt",
       "default_port": 443,
-      "enabled": true,
+      "enabled": false,
       "group": "residential",
       "region": "MIXED",
       "isp": "ALL",
       "refresh": "unknown",
-      "note": ""
+      "note": "",
+      "category": "residential",
+      "classification_reason": "家宽/住宅入口单列"
     },
     {
       "id": "wshdliu_us_residential",
       "name": "Wshdliu 美国家宽候选（每4小时）",
       "url": "https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/refs/heads/main/output/add.txt",
       "default_port": 443,
-      "enabled": true,
+      "enabled": false,
       "group": "residential",
       "region": "US",
       "isp": "ALL",
       "refresh": "4h",
-      "note": ""
+      "note": "",
+      "category": "residential",
+      "classification_reason": "家宽/住宅入口单列"
     },
     {
       "id": "ipdb_bestcf_api",
@@ -680,7 +790,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "1h",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "原手工登记的 IPDB 接口（主页链接指向 IPDB 网站）"
     },
     {
       "id": "cm_cfyes_backup",
@@ -692,7 +804,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "unknown",
-      "note": "BestCF lists this fallback API, but the latest live collector audit returned HTTP 500. Retain for later retry; disabled from routine collection until it responds successfully."
+      "note": "BestCF lists this fallback API, but the latest live collector audit returned HTTP 500. Retain for later retry; disabled from routine collection until it responds successfully.",
+      "category": "review",
+      "classification_reason": "BestIP 板块，原手工禁用或接口格式待核实"
     },
     {
       "id": "cm_ip164746_backup",
@@ -704,7 +818,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "unknown",
-      "note": ""
+      "note": "",
+      "category": "ipv4",
+      "classification_reason": "BestIP 板块公开来源"
     },
     {
       "id": "tiancheng5_autosub",
@@ -716,7 +832,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3x_daily",
-      "note": "BestCF lists this as a source, but the payload was not readable during this audit; enable only after confirming plain-text IPv4:port format."
+      "note": "BestCF lists this as a source, but the payload was not readable during this audit; enable only after confirming plain-text IPv4:port format.",
+      "category": "review",
+      "classification_reason": "BestIP 板块，原手工禁用或接口格式待核实"
     },
     {
       "id": "meishero_telecom",
@@ -728,7 +846,9 @@
       "region": "ALL",
       "isp": "CT",
       "refresh": "1h",
-      "note": "BestCF lists this feed, but GitHub Contents API returned 404 during the Jan 1 2027 check; retry later."
+      "note": "BestCF lists this feed, but GitHub Contents API returned 404 during the Jan 1 2027 check; retry later.",
+      "category": "review",
+      "classification_reason": "BestIP 板块，原手工禁用或接口格式待核实"
     },
     {
       "id": "meishero_mobile",
@@ -740,7 +860,9 @@
       "region": "ALL",
       "isp": "CMCC",
       "refresh": "1h",
-      "note": "BestCF lists this feed, but GitHub Contents API returned 404 during the Jan 1 2027 check; retry later."
+      "note": "BestCF lists this feed, but GitHub Contents API returned 404 during the Jan 1 2027 check; retry later.",
+      "category": "review",
+      "classification_reason": "BestIP 板块，原手工禁用或接口格式待核实"
     },
     {
       "id": "cm_random_all",
@@ -752,7 +874,9 @@
       "region": "ALL",
       "isp": "MIXED",
       "refresh": "30m",
-      "note": "BestCF explicitly labels this random rather than real-time optimized; keep outside routine ranking."
+      "note": "BestCF explicitly labels this random rather than real-time optimized; keep outside routine ranking.",
+      "category": "random",
+      "classification_reason": "页面标注随机，不作为常规优选"
     },
     {
       "id": "cm_random_ct",
@@ -764,7 +888,9 @@
       "region": "ALL",
       "isp": "CT",
       "refresh": "30m",
-      "note": "Random selection; optional discovery only."
+      "note": "Random selection; optional discovery only.",
+      "category": "random",
+      "classification_reason": "页面标注随机，不作为常规优选"
     },
     {
       "id": "cm_random_cu",
@@ -776,7 +902,9 @@
       "region": "ALL",
       "isp": "CU",
       "refresh": "30m",
-      "note": "Random selection; optional discovery only."
+      "note": "Random selection; optional discovery only.",
+      "category": "random",
+      "classification_reason": "页面标注随机，不作为常规优选"
     },
     {
       "id": "cm_random_cmcc",
@@ -788,7 +916,9 @@
       "region": "ALL",
       "isp": "CMCC",
       "refresh": "30m",
-      "note": "Random selection; optional discovery only."
+      "note": "Random selection; optional discovery only.",
+      "category": "random",
+      "classification_reason": "页面标注随机，不作为常规优选"
     },
     {
       "id": "warp_mini",
@@ -800,7 +930,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "unknown",
-      "note": "WARP/MASQUE address set is not mixed into the standard Cloudflare edge IPv4 ranking."
+      "note": "WARP/MASQUE address set is not mixed into the standard Cloudflare edge IPv4 ranking.",
+      "category": "warp",
+      "classification_reason": "WARP 单列"
     },
     {
       "id": "warp_443",
@@ -812,7 +944,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "unknown",
-      "note": "Separate WARP address pool; not enabled in the standard CF edge test."
+      "note": "Separate WARP address pool; not enabled in the standard CF edge test.",
+      "category": "warp",
+      "classification_reason": "WARP 单列"
     },
     {
       "id": "warp_8443",
@@ -824,19 +958,23 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "unknown",
-      "note": "Separate WARP address pool; not enabled in the standard CF edge test."
+      "note": "Separate WARP address pool; not enabled in the standard CF edge test.",
+      "category": "warp",
+      "classification_reason": "WARP 单列"
     },
     {
       "id": "ircf_ipv4",
       "name": "IRCF IPv4（BestCF README 标注每4小时）",
       "url": "https://bestcf.tools12345.com/ircf/ipv4.txt",
       "default_port": 443,
-      "enabled": true,
+      "enabled": false,
       "group": "supplemental",
       "region": "ALL",
       "isp": "ALL",
       "refresh": "4h",
-      "note": "Listed in the BestCF GitHub README; live text response is IPv4:port lines."
+      "note": "Listed in the BestCF GitHub README; live text response is IPv4:port lines.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "luoli_all_legacy",
@@ -848,7 +986,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "1h",
-      "note": "The fetched list header showed 10-15 02:33 on Jan 1 2027; paused until the feed timestamp is confirmed fresh."
+      "note": "The fetched list header showed 10-15 02:33 on Jan 1 2027; paused until the feed timestamp is confirmed fresh.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "s5gy_all_legacy",
@@ -860,7 +1000,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "daily",
-      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "s5gy_mini_legacy",
@@ -872,7 +1014,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "daily",
-      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "s5gy_hk_legacy",
@@ -884,7 +1028,9 @@
       "region": "HK",
       "isp": "ALL",
       "refresh": "daily",
-      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "s5gy_sg_legacy",
@@ -896,7 +1042,9 @@
       "region": "SG",
       "isp": "ALL",
       "refresh": "daily",
-      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "s5gy_jp_legacy",
@@ -908,7 +1056,9 @@
       "region": "JP",
       "isp": "ALL",
       "refresh": "daily",
-      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "s5gy_us_legacy",
@@ -920,7 +1070,9 @@
       "region": "US",
       "isp": "ALL",
       "refresh": "daily",
-      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale."
+      "note": "Fetched list header showed 12-09 20:07 on Jan 1 2027; paused because the snapshot appears stale.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "cmliu2_legacy",
@@ -932,7 +1084,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "30m",
-      "note": "The current response is an HTML error/document body rather than a valid IP:port feed."
+      "note": "The current response is an HTML error/document body rather than a valid IP:port feed.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "lajiao_legacy",
@@ -944,7 +1098,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "daily",
-      "note": "Fetched list header showed 09-13 12:03 on Jan 1 2027; paused because the snapshot appears stale."
+      "note": "Fetched list header showed 09-13 12:03 on Jan 1 2027; paused because the snapshot appears stale.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "moistr_legacy",
@@ -956,7 +1112,9 @@
       "region": "ALL",
       "isp": "MIXED",
       "refresh": "unknown",
-      "note": "Fetched list header showed 08-18 00:34 on Jan 1 2027; paused because the snapshot appears stale."
+      "note": "Fetched list header showed 08-18 00:34 on Jan 1 2027; paused because the snapshot appears stale.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "senflare_iplist_legacy",
@@ -968,7 +1126,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3h",
-      "note": "BestCF GitHub README lists this feed, but the current raw endpoint could not be fetched during this check."
+      "note": "BestCF GitHub README lists this feed, but the current raw endpoint could not be fetched during this check.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     },
     {
       "id": "senflare_annotated_legacy",
@@ -980,7 +1140,9 @@
       "region": "ALL",
       "isp": "ALL",
       "refresh": "3h",
-      "note": "BestCF GitHub README lists this feed, but the current raw endpoint could not be fetched during this check."
+      "note": "BestCF GitHub README lists this feed, but the current raw endpoint could not be fetched during this check.",
+      "category": "review",
+      "classification_reason": "未在当前可见 BestIP 目录核实，保留待审"
     }
   ]
 }

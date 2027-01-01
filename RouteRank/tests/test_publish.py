@@ -2,11 +2,11 @@ import unittest,tempfile,subprocess,zipfile
 from pathlib import Path
 from unittest.mock import patch
 from publish import publish,validated
+from test_fixtures import make_zip
 class Publish(unittest.TestCase):
  def test_local(self):
-    from fixtures import sample
     with tempfile.TemporaryDirectory() as t:
-        src=sample(Path(t))
+        src=make_zip(Path(t)/'fixture.zip')
         remote=Path(t)/'repo'
         def g(*args):
             return subprocess.check_output(['git','-C',str(remote),*args]).strip()
@@ -19,7 +19,6 @@ class Publish(unittest.TestCase):
         url=remote.as_uri()
         first=publish(src,url)
         self.assertEqual(first,publish(src,url))
-        self.assertIn(b'/daily.txt',g('show','main:output/README.md'))
         self.assertEqual(g('show','main:README'),b'keep')
         self.assertEqual(g('show','main:output/mix.txt'),validated(src)['mix.txt'].strip())
         bad=Path(t)/'bad.zip'

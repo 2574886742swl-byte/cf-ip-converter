@@ -1,5 +1,4 @@
 {
-  "history_days": 14,
   "proxy_port": 0,
   "quick_bytes": 16384,
   "quick_workers": 6,

@@ -13,7 +13,7 @@ class Test(unittest.TestCase):
                 app.save(root/"settings.json",{"verify":False})
                 keys=['1.1.1.1:443','1.1.1.2:443','8.8.8.8:443','8.8.4.4:443']
                 ok={k:dict(ms=i+20,region='Asia',colo='TEST') for i,k in enumerate(keys)}
-                cfg=json.loads(app.read(Path(__file__).with_name('settings.json')))
+                cfg=json.loads(app.read(Path(__file__).resolve().parents[1]/'settings.json'))
                 def fake(k,size):
                     if k==keys[-1] and size==cfg['bytes']: return {'error':'timeout'}
                     return dict(mbps=10,ttfb=30)

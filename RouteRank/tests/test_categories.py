@@ -1,12 +1,12 @@
 from unittest import TestCase
+from tempfile import TemporaryDirectory
+from test_fixtures import make_zip
 from pathlib import Path
 from publish import validated,NAMES
 class Categories(TestCase):
     def test_feeds(self):
-        from fixtures import sample
-        from tempfile import TemporaryDirectory
-        with TemporaryDirectory() as t: data=validated(sample(Path(t)))
-        self.assertTrue(all(k+'.txt' in data for k in NAMES))
+        with TemporaryDirectory() as d:
+            data=validated(make_zip(Path(d)/'fixture.zip'))
         def entries(k): return data[k+'.txt'].decode().splitlines()
         def ips(k): return {x.split(':')[0] for x in entries(k)}
         for k in NAMES:

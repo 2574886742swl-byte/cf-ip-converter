@@ -15,5 +15,5 @@ class Check(TestCase):
             self.assertEqual(feeds.refresh(out)['attempts'][0]['http'],403)
             r=MagicMock();r.__enter__.return_value=r;r.status=200;r.read.return_value=b'https://bestcf.pages.dev/demo/one.txt'
             op.return_value.open.side_effect=[err(503),r,r]
-            self.assertEqual(feeds.refresh(out)['new_enabled'],1)
+            self.assertEqual(feeds.refresh(out)['new_enabled'],0)
             self.assertEqual(feeds.refresh(out)['new_enabled'],0)

@@ -23,16 +23,25 @@ class TestHistory(unittest.TestCase):
         self.assertFalse(full_due(root,t+timedelta(days=6)))
         self.assertTrue(full_due(root,t+timedelta(days=7)))
  def test_check_http_to_collector(self):
+    for organized in (False,True):
+        with self.subTest(organized=organized):
+            self._check_http_to_collector(organized)
+ def _check_http_to_collector(self,organized):
     with tempfile.TemporaryDirectory() as path,app.ThreadingHTTPServer(('127.0.0.1',0),app.API) as server:
         d=Path(path)
-        for n in ('local.py','settings.json','network_mode.py','collect.py','feeds.py','history_db.py'):
-            shutil.copy(app.ROOT/n,d)
+        code=d/'app' if organized else d
+        if organized:
+            code.mkdir()
+            (d/'RouteRank.pyw').touch()
+        for n in ('local.py','settings.json','network_mode.py','collect.py','feeds.py','history_db.py','source_policy.py','source_audit.py'):
+            shutil.copy(app.ROOT/'app'/n,code) if n.endswith('.py') else shutil.copy(app.ROOT/n,d)
         (d/'catalog.json').write_text('[]')
-        (d/'sources.json').write_text('{"sources":[{"id":"sample","url":"https://example.invalid"}]}')
+        (d/'source-catalog-reviewed.json').write_text('[]')
+        (d/'sources.json').write_text('{"sources":[{"id":"sample","url":"https://example.invalid","enabled":true,"approved_ipv4":true}]}')
         # Redirect only the temporary test copy to an offline sample.
-        f=d/'feeds.py'
+        f=code/'feeds.py'
         f.write_text(f.read_text(encoding='utf8').replace('client.open(req,timeout=10)','open(ROOT/"missing-page","rb")'),encoding='utf8')
-        f=d/'collect.py'
+        f=code/'collect.py'
         f.write_text(f.read_text(encoding='utf8').replace('client.open(request, timeout=TIMEOUT_SECONDS)','open(ROOT/"fixture","rb")').replace('    try:\n        request = Request','    try:\n        (ROOT/"fixture").write_bytes(b"1.1.1.1:443")\n        request = Request'),encoding='utf8')
         threading.Thread(target=server.serve_forever,daemon=True).start()
         try:

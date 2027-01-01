@@ -1,17 +1,14 @@
+"""Compatibility entry point; implementation is in app/compare.py."""
+import sys
 from pathlib import Path
-import json
-from local import diversify,read,ROOT
-from shortlist import select
-def compare(d):
-    q=dict(json.loads(line) for line in read(d/'quick.jsonl').splitlines() if line)
-    order=read(d/'results/all-ranked.txt').splitlines()
-    reference=diversify(order)
-    print(d.name,'finalists / qualified / overlap with original Top10,20,50')
-    for n in [96,128,192,256]:
-        p=set(select(q,n,32,{}))
-        picks=diversify([k for k in order if k in p])
-        print(len(p),len(picks),[len(set(picks[:i])&set(reference[:i])) for i in (10,20,50)])
+_source=Path(__file__).resolve().parent/'app'/'compare.py'
+sys.path.insert(0,str(_source.parent))
 if __name__=='__main__':
-    for d in sorted((ROOT/'runs').glob('*')):
-        if (d/'results/all-ranked.txt').exists() and (not (d/'deferred.txt').exists() or not read(d/'deferred.txt').strip()):
-            compare(d)
+    import runpy
+    runpy.run_path(str(_source),run_name='__main__')
+else:
+    from importlib.util import module_from_spec,spec_from_file_location
+    _spec=spec_from_file_location(__name__,_source)
+    _module=module_from_spec(_spec)
+    sys.modules[__name__]=_module
+    _spec.loader.exec_module(_module)

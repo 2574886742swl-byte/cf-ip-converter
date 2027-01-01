@@ -1,0 +1,145 @@
+﻿"url","category","reason","visible","old_id","old_enabled","enabled","group","region","isp"
+"https://090227.pages.dev/bestcf?isp=all&ips=20","random","页面标注随机，不作为常规优选","True","cm_random_all","False","False","random_experimental","ALL","MIXED"
+"https://090227.pages.dev/bestcf?isp=cmcc&ips=50","random","页面标注随机，不作为常规优选","True","cm_random_cmcc","False","False","random_experimental","ALL","CMCC"
+"https://090227.pages.dev/bestcf?isp=ct&ips=50","random","页面标注随机，不作为常规优选","True","cm_random_ct","False","False","random_experimental","ALL","CT"
+"https://090227.pages.dev/bestcf?isp=cu&ips=50","random","页面标注随机，不作为常规优选","True","cm_random_cu","False","False","random_experimental","ALL","CU"
+"https://addressesapi.090227.xyz/CloudFlareYes","review","BestIP 板块，原手工禁用或接口格式待核实","True","cm_cfyes_backup","False","False","needs_validation","ALL","ALL"
+"https://addressesapi.090227.xyz/ip.164746.xyz","ipv4","BestIP 板块公开来源","True","cm_ip164746_backup","True","True","supplemental","ALL","ALL"
+"https://api.soso.sryze.cc/AutoSubFBot.txt","review","BestIP 板块，原手工禁用或接口格式待核实","True","tiancheng5_autosub","False","False","needs_validation","ALL","ALL"
+"https://bestcf.pages.dev/WARP/WARP-IPv6.txt","warp","WARP 单列","True",,"False","False",,,
+"https://bestcf.pages.dev/WARP/WARP-MASQUE-IPs-443.txt","warp","WARP 单列","False","warp_443","False","False","warp_separate","ALL","ALL"
+"https://bestcf.pages.dev/WARP/WARP-MASQUE-IPs-8443.txt","warp","WARP 单列","False","warp_8443","False","False","warp_separate","ALL","ALL"
+"https://bestcf.pages.dev/WARP/WARP-MINI-443.txt","warp","WARP 单列","True",,"False","False",,,
+"https://bestcf.pages.dev/WARP/WARP-MINI-8443.txt","warp","WARP 单列","True",,"False","False",,,
+"https://bestcf.pages.dev/WARP/WARP-MINI.txt","warp","WARP 单列","True","warp_mini","False","False","warp_separate","ALL","ALL"
+"https://bestcf.pages.dev/cfyes/ipv4.txt","ipv4","BestIP 板块公开来源","True","cfyes_ipv4","True","True","core","ALL","MIXED"
+"https://bestcf.pages.dev/cfyes/ipv6.txt","ipv6","IPv6 单列","True",,"False","False",,,
+"https://bestcf.pages.dev/cmliu/all.txt","ipv4","BestIP 板块公开来源","True","cmliu_all","True","True","supplemental","ALL","ALL"
+"https://bestcf.pages.dev/cmliu2/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-f2813ed05eea82d4","True","False","discovered",,
+"https://bestcf.pages.dev/domain/Domain-AI-VPS789.txt","domain","域名目录或域名项目，独立保留","False",,"False","False",,,
+"https://bestcf.pages.dev/domain/Domain-Asia.txt","domain","域名目录或域名项目，独立保留","True",,"False","False",,,
+"https://bestcf.pages.dev/domain/Domain-TOP.txt","domain","域名目录或域名项目，独立保留","False",,"False","False",,,
+"https://bestcf.pages.dev/domain/all.txt","domain","域名目录或域名项目，独立保留","True",,"False","False",,,
+"https://bestcf.pages.dev/domain/ircf/all.txt","domain","域名目录或域名项目，独立保留","False",,"False","False",,,
+"https://bestcf.pages.dev/domain/mini.txt","domain","域名目录或域名项目，独立保留","True",,"False","False",,,
+"https://bestcf.pages.dev/domain/qms/all.txt","domain","域名目录或域名项目，独立保留","True",,"False","False",,,
+"https://bestcf.pages.dev/domain/ygkkk/all.txt","domain","域名目录或域名项目，独立保留","True",,"False","False",,,
+"https://bestcf.pages.dev/entryip/50.txt","endpoint","反代或入口 IP，单列","True",,"False","False",,,
+"https://bestcf.pages.dev/gslege/Cfxyz.txt","ipv4","BestIP 板块公开来源","True","gslege_speed","True","True","regional","ALL","ALL"
+"https://bestcf.pages.dev/gslege/DE.txt","ipv4","BestIP 板块公开来源","True","gslege_de","True","True","regional","DE","ALL"
+"https://bestcf.pages.dev/gslege/JP.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-9a90e85869dab057","True","False","discovered",,
+"https://bestcf.pages.dev/gslege/NL.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-abb8d47b200f2d35","True","False","discovered",,
+"https://bestcf.pages.dev/gslege/SG.txt","ipv4","BestIP 板块公开来源","True","gslege_sg","True","True","regional","SG","ALL"
+"https://bestcf.pages.dev/gslege/US.txt","ipv4","BestIP 板块公开来源","True","gslege_us","True","True","regional","US","ALL"
+"https://bestcf.pages.dev/ircf/ipv4.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-811f1efe6216746c","True","False","discovered",,
+"https://bestcf.pages.dev/kristi/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-ce9d849bd20dea7d","True","False","discovered",,
+"https://bestcf.pages.dev/luoli/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-d297bbe41721c3f7","True","False","discovered",,
+"https://bestcf.pages.dev/lzj/all.txt","ipv4","BestIP 板块公开来源","True","lzj_all","True","True","core","ALL","ALL"
+"https://bestcf.pages.dev/moistr/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-460d40016bd24078","True","False","discovered",,
+"https://bestcf.pages.dev/nirevil/ipv4.txt","ipv4","BestIP 板块公开来源","True","nirevil_ipv4","True","True","supplemental","ALL","MIXED"
+"https://bestcf.pages.dev/nirevil/ipv6.txt","ipv6","IPv6 单列","True",,"False","False",,,
+"https://bestcf.pages.dev/random-region/mix.txt","random","页面标注随机，不作为常规优选","False","auto-bf93268425d54c0e","True","False","discovered",,
+"https://bestcf.pages.dev/random-region/mix2.txt","random","页面标注随机，不作为常规优选","False","auto-851bb468b035cb64","True","False","discovered",,
+"https://bestcf.pages.dev/s5gy/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-a197a7999a835110","True","False","discovered",,
+"https://bestcf.pages.dev/s5gy/hk.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-b02f6832c7281b83","True","False","discovered",,
+"https://bestcf.pages.dev/s5gy/jp.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-e07b31be6a8fc084","True","False","discovered",,
+"https://bestcf.pages.dev/s5gy/kr.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-b5c778ec7f73305c","True","False","discovered",,
+"https://bestcf.pages.dev/s5gy/mini.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-d5062162e0467cad","True","False","discovered",,
+"https://bestcf.pages.dev/s5gy/sg.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-688421d0a2981cf5","True","False","discovered",,
+"https://bestcf.pages.dev/s5gy/tw.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-9cd0736e71ca6295","True","False","discovered",,
+"https://bestcf.pages.dev/s5gy/us.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-d0b1e3822c1a717f","True","False","discovered",,
+"https://bestcf.pages.dev/tiancheng/all.txt","ipv4","BestIP 板块公开来源","True","tiancheng_all","True","True","regional","ALL","ALL"
+"https://bestcf.pages.dev/tiancheng/hk.txt","ipv4","BestIP 板块公开来源","True","tiancheng_hk","True","True","regional","HK","ALL"
+"https://bestcf.pages.dev/tiancheng/jp.txt","ipv4","BestIP 板块公开来源","True","tiancheng_jp","True","True","regional","JP","ALL"
+"https://bestcf.pages.dev/tiancheng/kr.txt","ipv4","BestIP 板块公开来源","True","tiancheng_kr","True","True","regional","KR","ALL"
+"https://bestcf.pages.dev/tiancheng/mini.txt","ipv4","BestIP 板块公开来源","True","tiancheng_mini","True","True","regional","ALL","ALL"
+"https://bestcf.pages.dev/tiancheng/sg.txt","ipv4","BestIP 板块公开来源","True","tiancheng_sg","True","True","regional","SG","ALL"
+"https://bestcf.pages.dev/tiancheng/tw.txt","ipv4","BestIP 板块公开来源","True","tiancheng_tw","True","True","regional","TW","ALL"
+"https://bestcf.pages.dev/tiancheng/us.txt","ipv4","BestIP 板块公开来源","True","tiancheng_us","True","True","regional","US","ALL"
+"https://bestcf.pages.dev/tiancheng2/all.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_all","True","True","regional","ALL","ALL"
+"https://bestcf.pages.dev/tiancheng2/de.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_de","True","True","regional","DE","ALL"
+"https://bestcf.pages.dev/tiancheng2/hk.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_hk","True","True","regional","HK","ALL"
+"https://bestcf.pages.dev/tiancheng2/jp.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_jp","True","True","regional","JP","ALL"
+"https://bestcf.pages.dev/tiancheng2/kr.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_kr","True","True","regional","KR","ALL"
+"https://bestcf.pages.dev/tiancheng2/mini.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_mini","True","True","regional","ALL","ALL"
+"https://bestcf.pages.dev/tiancheng2/sg.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_sg","True","True","regional","SG","ALL"
+"https://bestcf.pages.dev/tiancheng2/tw.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_tw","True","True","regional","TW","ALL"
+"https://bestcf.pages.dev/tiancheng2/us.txt","ipv4","BestIP 板块公开来源","True","tiancheng2_us","True","True","regional","US","ALL"
+"https://bestcf.pages.dev/tiancheng3/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-6dcc71c5354aaeb4","True","False","discovered",,
+"https://bestcf.pages.dev/tiancheng3/hk.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-bf7c937c365b2280","True","False","discovered",,
+"https://bestcf.pages.dev/tiancheng3/jp.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-2841abc6f037425e","True","False","discovered",,
+"https://bestcf.pages.dev/tiancheng3/kr.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-a43b6771cf523170","True","False","discovered",,
+"https://bestcf.pages.dev/tiancheng3/mini.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-a1a3230e9db13a0a","True","False","discovered",,
+"https://bestcf.pages.dev/tiancheng3/sg.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-e56bc7760931c7ec","True","False","discovered",,
+"https://bestcf.pages.dev/tiancheng3/tw.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-9b0465e5b8cfd6cc","True","False","discovered",,
+"https://bestcf.pages.dev/tiancheng3/us.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-1761a789963625bc","True","False","discovered",,
+"https://bestcf.pages.dev/uouin/all.txt","ipv4","BestIP 板块公开来源","True","uouin_all","True","True","core","ALL","MIXED"
+"https://bestcf.pages.dev/vps789/top10.txt","domain","域名目录或域名项目，独立保留","True","auto-ef0a5f52d63c8c6d","True","False","discovered",,
+"https://bestcf.pages.dev/vps789/top100.txt","domain","域名目录或域名项目，独立保留","True","auto-d10fae2d2ecd3fc5","True","False","discovered",,
+"https://bestcf.pages.dev/vps789/top20.txt","domain","域名目录或域名项目，独立保留","True","auto-5b434655cf61422e","True","False","discovered",,
+"https://bestcf.pages.dev/vps789/top50.txt","domain","域名目录或域名项目，独立保留","True","auto-88df9f0416389c89","True","False","discovered",,
+"https://bestcf.pages.dev/vvhan/ipv4.txt","ipv4","BestIP 板块公开来源","True","vvhan_ipv4","True","True","core","ALL","MIXED"
+"https://bestcf.pages.dev/vvhan/ipv6.txt","ipv6","IPv6 单列","True",,"False","False",,,
+"https://bestcf.pages.dev/wetest/ipv4.txt","ipv4","BestIP 板块公开来源","True","wetest","True","True","core","ALL","MIXED"
+"https://bestcf.pages.dev/xinyitang3/ipv4.txt","ipv4","BestIP 板块公开来源","True","mia_ipv4","True","True","core","ALL","ALL"
+"https://bestcf.pages.dev/yutian/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-7358031d18d279d3","True","False","discovered",,
+"https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt","ipv4","BestIP 板块公开来源","True","zhixuan_ipv4","True","True","core","ALL","ALL"
+"https://bestcf.tools12345.com/cmliu2/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","cmliu2_legacy","False","False","needs_validation","ALL","ALL"
+"https://bestcf.tools12345.com/ircf/ipv4.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","ircf_ipv4","True","False","supplemental","ALL","ALL"
+"https://bestcf.tools12345.com/lajiao/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","lajiao_legacy","False","False","needs_validation","ALL","ALL"
+"https://bestcf.tools12345.com/luoli/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","luoli_all_legacy","False","False","needs_validation","ALL","ALL"
+"https://bestcf.tools12345.com/moistr/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","moistr_legacy","False","False","needs_validation","ALL","MIXED"
+"https://bestcf.tools12345.com/s5gy/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","s5gy_all_legacy","False","False","needs_validation","ALL","ALL"
+"https://bestcf.tools12345.com/s5gy/hk.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","s5gy_hk_legacy","False","False","needs_validation","HK","ALL"
+"https://bestcf.tools12345.com/s5gy/jp.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","s5gy_jp_legacy","False","False","needs_validation","JP","ALL"
+"https://bestcf.tools12345.com/s5gy/mini.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","s5gy_mini_legacy","False","False","needs_validation","ALL","ALL"
+"https://bestcf.tools12345.com/s5gy/sg.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","s5gy_sg_legacy","False","False","needs_validation","SG","ALL"
+"https://bestcf.tools12345.com/s5gy/us.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","s5gy_us_legacy","False","False","needs_validation","US","ALL"
+"https://cf.junzhen.qzz.io/best_ips.txt","ipv4","BestIP 板块公开来源","True","mjz_unicom","True","True","carrier","ALL","CU"
+"https://cf.junzhen.qzz.io/best_ips_bj.txt","ipv4","BestIP 板块公开来源","True","mjz_telecom","True","True","carrier","ALL","CT"
+"https://countrymerge.pages.dev/all.txt","endpoint","反代或入口 IP，单列","False",,"False","False",,,
+"https://github.com/Xiaobei09/proxyip/raw/refs/heads/main/data/valid/all_ltd.txt","endpoint","反代或入口 IP，单列","False",,"False","False",,,
+"https://ipdb.api.030101.xyz/?type=bestcf&country=true","ipv4","原手工登记的 IPDB 接口（主页链接指向 IPDB 网站）","False","ipdb_bestcf_api","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/200111226011qw-debug/cf-ip-screener/refs/heads/main/result/clean-ips.txt","ipv4","BestIP 板块公开来源","True","cf_ip_screener","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/Fiatnorm/OptiDomain-Pages/refs/heads/main/optimized_cf_ips.txt","review","项目名含域名，但文件名含 IP；未在当前可见目录核实","False",,"False","False",,,
+"https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt","ipv4","BestIP 板块公开来源","True","jiechaocc","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-collected.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","auto-221fb0ce3c5d08a7","True","False","discovered",,
+"https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top100.txt","ipv4","BestIP 板块，聚合分档","True","auto-5d1dd62f8f5e77cc","True","True","discovered",,
+"https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top20.txt","ipv4","BestIP 板块，聚合分档","True","auto-c98b73fe0e80dcd0","True","True","discovered",,
+"https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top200.txt","ipv4","BestIP 板块，聚合分档","True","auto-e2216c0c9f79c2dd","True","True","discovered",,
+"https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top400.txt","ipv4","BestIP 板块，聚合分档","True","lancelot_top400","True","True","aggregated","ALL","ALL"
+"https://raw.githubusercontent.com/LancelotRar/best-cf-ips/refs/heads/main/best-cf-ip-scanned-top50.txt","ipv4","BestIP 板块，聚合分档","True","auto-ee81300f9772a250","True","True","discovered",,
+"https://raw.githubusercontent.com/PAzzxb/cf-residential-ips/refs/heads/main/%E5%AE%B6%E5%AE%BD%E5%85%A5%E5%8F%A3_%E5%B7%B2%E9%AA%8C%E8%AF%8121.txt","residential","家宽/住宅入口单列","True","pazzxb_residential","True","False","residential","MIXED","ALL"
+"https://raw.githubusercontent.com/Romaluo/cf-ip/refs/heads/main/IP.txt","ipv4","BestIP 板块公开来源","True","romaluo","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/Senflare/Senflare-IP/refs/heads/main/IPlist-Pro.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","senflare_iplist_legacy","False","False","needs_validation","ALL","ALL"
+"https://raw.githubusercontent.com/Senflare/Senflare-IP/refs/heads/main/Senflare-Pro.txt","review","未在当前可见 BestIP 目录核实，保留待审","False","senflare_annotated_legacy","False","False","needs_validation","ALL","ALL"
+"https://raw.githubusercontent.com/ahang39/router/refs/heads/main/all.txt","ipv4","BestIP 板块公开来源","True","ahang_all","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/bigshark1024/cfip/refs/heads/main/best_ips.txt","ipv4","BestIP 板块公开来源","True","bigshark","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/burylove-baby/cf-ips/refs/heads/main/asia.txt","ipv4","BestIP 板块公开来源","True","burylove_asia","True","True","regional","ASIA","ALL"
+"https://raw.githubusercontent.com/cdngogo/CFIP/refs/heads/main/best_ips.txt","ipv4","BestIP 板块公开来源","True","cdngogo","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/cmliu/WorkerVless2sub/refs/heads/main/addressesapi.txt","ipv4","BestIP 板块公开来源","True","cm3_addresses","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/einsitang/my-fast-cf-ip/refs/heads/master/fastips.txt","ipv4","BestIP 板块公开来源","True","einsitang_fastips","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/fnxa0524/best-cf/refs/heads/main/best-cf-ipv4.txt","ipv4","BestIP 板块公开来源","True","fnxa_ipv4","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/gshtwy/CF-DNS-Clone/refs/heads/main/wetest-cloudflare-v4.txt","ipv4","BestIP 板块公开来源","True","tiancheng4_wetest","True","True","carrier","ALL","MIXED"
+"https://raw.githubusercontent.com/hubbylei/bestcf/refs/heads/main/bestcf.txt","ipv4","BestIP 板块公开来源","True","hubbylei","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt","ipv4","BestIP 板块公开来源","True","joname_ipv4","True","True","aggregated","ALL","ALL"
+"https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv6.txt","ipv6","IPv6 单列","True",,"False","False",,,
+"https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/best_ips.txt","ipv4","BestIP 板块公开来源","True","lz_telecom","True","True","carrier","ALL","CT"
+"https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt","ipv4","BestIP 板块公开来源","True","lz_unicom","True","True","carrier","ALL","CU"
+"https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_dianxin.txt","review","BestIP 板块，原手工禁用或接口格式待核实","True","meishero_telecom","False","False","needs_validation","ALL","CT"
+"https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_yidong.txt","review","BestIP 板块，原手工禁用或接口格式待核实","True","meishero_mobile","False","False","needs_validation","ALL","CMCC"
+"https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt","ipv4","BestIP 板块公开来源","True","ss_mobile","True","True","carrier","ALL","CMCC"
+"https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/refs/heads/main/output/add.txt","residential","家宽/住宅入口单列","True","wshdliu_us_residential","True","False","residential","US","ALL"
+"https://raw.githubusercontent.com/wshdliu/cf-us-residential-edgetunnel/refs/heads/main/output/proxyip.txt","endpoint","反代或入口 IP，单列","False",,"False","False",,,
+"https://raw.githubusercontent.com/xianyuyimu/cfip/refs/heads/main/results/ip.txt","ipv4","BestIP 板块公开来源","True","xianyuyimu","True","True","supplemental","ALL","ALL"
+"https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv4.txt","ipv4","BestIP 板块公开来源","True","mingyu_ipv4","True","True","core","ALL","ALL"
+"https://raw.githubusercontent.com/ymyuuu/IPDB/refs/heads/main/BestCF/bestcfv6.txt","ipv6","IPv6 单列","True",,"False","False",,,
+"https://raw.githubusercontent.com/yuanxiawan/cfipv4db/refs/heads/main/cfip.txt","ipv4","BestIP 板块公开来源","True","yuanxiawan_cfipv4db","True","True","core","ALL","ALL"
+"https://raw.githubusercontent.com/yuanxiawan/ipscan-pages/refs/heads/main/output/ips.txt","ipv4","BestIP 板块公开来源","True","yuanxiawan_ipscan","True","True","supplemental","ALL","ALL"
+"https://warp-masque-bestip.pages.dev/?ips=50&level=192&port=random","warp","WARP 单列","True",,"False","False",,,
+"https://warp-masque-bestip.pages.dev/?ips=50&level=193&port=random","warp","WARP 单列","True",,"False","False",,,
+"https://warp-masque-bestip.pages.dev/?ips=50&level=197&port=random","warp","WARP 单列","True",,"False","False",,,
+"https://warp-masque-bestip.pages.dev/?ips=50&level=198&port=random","warp","WARP 单列","True",,"False","False",,,
+"https://warp-masque-bestip.pages.dev/?ips=50&level=all&port=random","warp","WARP 单列","True",,"False","False",,,
+"https://warp-masque-bestip.pages.dev/?ips=50&level=p0&port=random","warp","WARP 单列","True",,"False","False",,,
+"https://zip.cm.edu.kg/all.txt","review","未在当前可见 BestIP 目录核实，保留待审","False",,"False","False",,,
