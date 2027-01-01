@@ -1,29 +1,43 @@
-# Windows 大陆网络测速器
+# Windows 本地 Cloudflare IPv4 三阶段测速器
 
-要求：Windows 10/11、Python 3.11 或更高版本。仅使用 Python 标准库，不需要 pip 安装第三方包。
+要求：Windows 10/11、Python 3.11 或更高版本。仅使用 Python 标准库，不需要安装 pip 第三方包。
 
 ## 快速使用
 
-1. 将仓库项目下载到 Windows 电脑并解压。
-2. 先准备候选 IP 数据：把 `data/collected-ips.json` 放在项目的 data 目录。该文件由 GitHub Actions 的采集流程生成；也可以用同目录的 `collected-ips.txt` 作为输入。
-3. 双击 `run-tester.bat`。
-4. 等待测速结束，结果会写入 `data/speed-results.json` 和 `data/top10.txt`。
+1. 下载并解压项目 ZIP。
+2. 双击 **run-collector.bat**，生成 data/collected-ips.json 和 data/collected-ips.txt。
+3. 双击 **run-tester.bat**，等待三阶段测试结束。
+4. 查看 data 目录中的输出文件：
+   - **speed-results.json**：完整分阶段测试明细。
+   - **top10.txt**：综合排名前十。
+   - **top-speed.txt**：纯下载速度排名前十。
+   - **top-stable.txt**：成功率和速度波动表现较好的前十。
+   - **subscription.txt**：前二十名的 IP:端口#备注 文本列表，可供支持该格式的 EDT 面板/订阅变量使用；它不是 VLESS/VMess 等完整代理配置。
 
-如果当前没有 `data/collected-ips.json`，可先在 GitHub Actions 运行采集工作流，或将已有的 IP:端口列表保存为 `data/collected-ips.txt`。
+## 三阶段测试逻辑
+
+1. **快速初筛**：所有候选仅测试 TCP 连接和 TLS 握手，不下载测速文件。
+2. **下载初筛**：按 TLS 握手耗时选取最多 120 个候选，每个下载 128 KB。
+3. **稳定性复测**：按下载速度和延迟选取最多 25 个候选，下载 512 KB，测试 3 轮。
+
+按默认参数，下载数据量上限约为 54 MB（不含协议开销）；实际数量通常更少。下载速度只计算 HTTP 响应正文读取阶段，不把 TCP/TLS 握手时间计入吞吐量。HTTP 响应由标准库 http.client 解析，支持 Content-Length 和 chunked 编码。
 
 ## 配置
 
-编辑 `tester-config.json`：
-- `rounds`: 每个 IP 测试轮数，默认 3。
-- `workers`: 并发数，默认 30。电脑或网络负载较高时可调低。
-- `timeout_seconds`: 单次连接超时，默认 6 秒。
-- `tls_host`: TLS SNI 和 HTTP Host，默认 `speed.cloudflare.com`。
-- `download_bytes`: 每轮下载量，默认 500000 字节。
+编辑 tester-config.json：
 
-## 测试和评分
+- stage1_workers / stage1_timeout_seconds：全量 TCP/TLS 初筛并发和超时。
+- stage2_candidates：进入下载初筛的最大候选数量。
+- stage2_download_bytes：每个下载初筛候选的请求字节数。
+- stage3_candidates：进入多轮复测的最大候选数量。
+- stage3_rounds：复测轮数。
+- stage3_download_bytes：每轮复测请求字节数。
+- tls_host：TLS SNI 和 HTTP Host，默认 speed.cloudflare.com。
 
-每轮尝试 TCP 连接、TLS 握手和 Cloudflare 下载测试。评分权重：连接成功率 35%、延迟 25%、稳定性（延迟波动）25%、下载速度 15%。失败的探测会保留错误原因，不会被当作零延迟成功。
+## 评分
 
-结果只代表运行测速的电脑、当前运营商和当前网络路由；电信、联通、移动的排名可能不同。建议在目标实际使用的网络环境运行，且首次可将并发调低到 10–20。
+综合评分权重：成功率 30%、TLS 延迟 20%、速度稳定性 15%、下载速度 35%。此外单独输出纯下载速度榜和稳定性榜。没有通过第三阶段复测的 IP 不会进入最终排名。
 
-此程序不会自动上传任何测速结果，也不需要 GitHub Token。
+结果只代表运行测速的电脑、当前运营商和当前网络路由；不同地区及电信、联通、移动的排名可能不同。建议在实际使用网络环境下运行。
+
+程序不会自动上传测速结果，也不需要 GitHub Token。
