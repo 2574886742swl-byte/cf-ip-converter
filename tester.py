@@ -56,11 +56,22 @@ def load_candidates(path: Path) -> list[dict]:
             continue
         key = (ip, port)
         if key not in unique:
-            unique[key] = {"ip": ip, "port": port, "sources": row.get("sources", [])}
+            unique[key] = {
+                "ip": ip,
+                "port": port,
+                "sources": list(row.get("sources", [])),
+                "source_details": list(row.get("source_details", [])),
+                "regions": list(row.get("regions", [])),
+                "isps": list(row.get("isps", [])),
+                "source_groups": list(row.get("source_groups", [])),
+            }
         else:
-            merged = set(unique[key].get("sources", []))
-            merged.update(row.get("sources", []))
-            unique[key]["sources"] = sorted(merged)
+            for field in ("sources", "source_details", "regions", "isps", "source_groups"):
+                current = unique[key].get(field, [])
+                for value in row.get(field, []):
+                    if value not in current:
+                        current.append(value)
+                unique[key][field] = current
     return list(unique.values())
 
 
@@ -274,6 +285,10 @@ def main() -> int:
             "ip": c["ip"],
             "port": c["port"],
             "sources": c.get("sources", []),
+            "source_details": c.get("source_details", []),
+            "regions": c.get("regions", []),
+            "isps": c.get("isps", []),
+            "source_groups": c.get("source_groups", []),
             "stage1": None,
             "stage2": None,
             "stage3": [],
@@ -358,6 +373,18 @@ def main() -> int:
         reverse=True,
     )
 
+    # Region tags originate from feed labels. They are useful for exploration,
+    # but are not independently verified geolocation data.
+    region_tags = ("HK", "SG", "JP", "KR", "US", "DE", "TW", "ASIA")
+    regional_rankings = {
+        region: sorted(
+            [row for row in overall if region in row.get("regions", [])],
+            key=lambda row: row["score"],
+            reverse=True,
+        )[:10]
+        for region in region_tags
+    }
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
@@ -376,6 +403,12 @@ def main() -> int:
             + stage3_count * stage3_rounds * stage3_bytes
         ),
         "score_weights": weights,
+        "source_tag_note": (
+            "regions and isps are labels supplied by upstream source feeds; "
+            "they are provenance hints, not independently verified IP geolocation "
+            "or a substitute for testing on the corresponding carrier."
+        ),
+        "regional_rankings": regional_rankings,
         "download_timing_note": (
             "Download Mbps is measured only while reading the HTTP response body, "
             "after TCP/TLS setup and HTTP headers; handshake time is excluded."
@@ -394,6 +427,14 @@ def main() -> int:
     write_rank_file(top_path, overall[:10], "score", "score")
     write_rank_file(speed_path, by_speed[:10], "median_download_mbps", "mbps")
     write_rank_file(stable_path, by_stability[:10], "stage3_stability_score", "stability")
+    for region, region_rows in regional_rankings.items():
+        if region_rows:
+            write_rank_file(
+                output_path.with_name(f"top-region-{region.lower()}.txt"),
+                region_rows,
+                "score",
+                "score",
+            )
     subscription_path.write_text(
         "".join(
             f'{row["ip"]}:{row["port"]}#CF-best-{index:02d}\n'
