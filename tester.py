@@ -301,6 +301,47 @@ def select_diverse_candidates(rows: list[dict], limit: int) -> list[dict]:
     return selected[:limit]
 
 
+def select_diverse_finalists(
+    rows: list[dict],
+    limit: int,
+    score_fn,
+) -> list[dict]:
+    """Reserve finalist slots for available regions and source classes first."""
+    ordered = sorted(rows, key=score_fn, reverse=True)
+    selected: list[dict] = []
+    selected_keys: set[tuple[str, int]] = set()
+
+    def add_best(predicate) -> None:
+        for row in ordered:
+            key = (row["ip"], row["port"])
+            if key not in selected_keys and predicate(row):
+                selected.append(row)
+                selected_keys.add(key)
+                return
+
+    # Region coverage first, so country/region lists are not crowded out by
+    # the largest global feeds during the expensive multi-round stage.
+    for region in ("HK", "SG", "JP", "KR", "US", "DE", "TW", "ASIA"):
+        add_best(lambda row, tag=region: tag in row.get("regions", []))
+        if len(selected) >= limit:
+            return selected[:limit]
+
+    # Then retain at least one strong representative of each source class.
+    for group in ("core", "regional", "carrier", "aggregated", "supplemental", "residential"):
+        add_best(lambda row, tag=group: tag in row.get("source_groups", []))
+        if len(selected) >= limit:
+            return selected[:limit]
+
+    for row in ordered:
+        key = (row["ip"], row["port"])
+        if key not in selected_keys:
+            selected.append(row)
+            selected_keys.add(key)
+            if len(selected) >= limit:
+                break
+    return selected[:limit]
+
+
 def main() -> int:
     config = json.loads(DEFAULT_CONFIG.read_text(encoding="utf-8-sig")) if DEFAULT_CONFIG.exists() else {}
     input_path = ROOT / config.get("input_file", str(DEFAULT_INPUT.relative_to(ROOT)))
@@ -387,8 +428,7 @@ def main() -> int:
         latency_score = max(0.0, 100.0 * (1.0 - tls / 500.0))
         return speed_score * 0.75 + latency_score * 0.25
 
-    stage2_pass.sort(key=preliminary_score, reverse=True)
-    finalists = stage2_pass[:stage3_count]
+    finalists = select_diverse_finalists(stage2_pass, stage3_count, preliminary_score)
     print(
         f"\nStage 2 result: {len(stage2_pass)} successful; "
         f"Stage 3 finalists: {len(finalists)}"
