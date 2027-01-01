@@ -8,7 +8,7 @@
   "stage2_workers": 16,
   "stage2_timeout_seconds": 6,
   "stage2_download_bytes": 128000,
-  "stage3_candidates": 25,
+  "stage3_candidates": 40,
   "stage3_rounds": 3,
   "stage3_workers": 8,
   "stage3_timeout_seconds": 8,
