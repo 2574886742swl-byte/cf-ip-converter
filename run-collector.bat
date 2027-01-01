@@ -1,14 +1,8 @@
 @echo off
-chcp 65001 >nul
 cd /d "%~dp0"
-echo ==========================================
-echo   Cloudflare IP 多来源采集器
-echo ==========================================
-where py >nul 2>nul
-if %errorlevel%==0 (
-  py -3 collect.py
-) else (
-  python collect.py
-)
+echo Cloudflare IP collector
 echo.
+py -3 collect.py
+echo.
+echo Collector finished or exited with an error.
 pause
