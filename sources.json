@@ -250,7 +250,7 @@
       "note": ""
     },
     {
-      "id": "ah ang_placeholder",
+      "id": "ahang_all",
       "name": "Ahang每日更新",
       "url": "https://raw.githubusercontent.com/ahang39/router/refs/heads/main/all.txt",
       "default_port": 443,
