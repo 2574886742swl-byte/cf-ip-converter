@@ -109,6 +109,45 @@ class TesterTests(unittest.TestCase):
             [("10.0.0.2", 443), ("10.0.0.3", 443), ("10.0.0.4", 443)],
         )
 
+    def test_finalist_sampling_ignores_low_quality_diversity_labels(self):
+        rows = [
+            {"ip": "10.0.2.1", "port": 443, "regions": [], "source_groups": [], "preliminary": 100},
+            {"ip": "10.0.2.2", "port": 443, "regions": ["JP"], "source_groups": ["regional"], "preliminary": 20},
+            {"ip": "10.0.2.3", "port": 443, "regions": [], "source_groups": [], "preliminary": 90},
+        ]
+        selected = tester.select_diverse_finalists(rows, 2, lambda row: row["preliminary"])
+        self.assertEqual(
+            {(row["ip"], row["port"]) for row in selected},
+            {("10.0.2.1", 443), ("10.0.2.3", 443)},
+        )
+
+    def test_usable_stability_penalizes_consistently_slow_nodes(self):
+        rows = [
+            {"ip": "10.0.3.1", "port": 443, "stage3": [
+                {"ok": True, "download_mbps": 0.108, "tls_ms": 215},
+                {"ok": True, "download_mbps": 0.108, "tls_ms": 215},
+                {"ok": True, "download_mbps": 0.108, "tls_ms": 215},
+            ]},
+            {"ip": "10.0.3.2", "port": 443, "stage3": [
+                {"ok": True, "download_mbps": 3.0, "tls_ms": 100},
+                {"ok": True, "download_mbps": 3.1, "tls_ms": 100},
+                {"ok": True, "download_mbps": 2.9, "tls_ms": 100},
+            ]},
+        ]
+        tester.score_finalists(rows, 3, {
+            "success_rate": 0.30, "latency": 0.20,
+            "stability": 0.15, "download_speed": 0.35,
+        })
+        slow = next(row for row in rows if row["ip"] == "10.0.3.1")
+        faster = next(row for row in rows if row["ip"] == "10.0.3.2")
+        self.assertEqual(slow["stage3_stability_score"], 100.0)
+        self.assertLess(slow["usable_stability_score"], faster["usable_stability_score"])
+
+    def test_download_error_categories_distinguish_http_timeout_and_tls(self):
+        self.assertEqual(tester.classify_download_error(ValueError("HTTP 403"), 403), "http_error")
+        self.assertEqual(tester.classify_download_error(socket.timeout("late"), None), "timeout")
+        self.assertEqual(tester.classify_download_error(tester.ssl.SSLError("bad cert"), None), "tls_error")
+
     def test_finalist_sampling_reserves_region_coverage(self):
         rows = [
             {
