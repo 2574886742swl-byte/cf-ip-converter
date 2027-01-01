@@ -1,0 +1,9 @@
+{
+  "input_file": "data/collected-ips.json",
+  "output_file": "data/speed-results.json",
+  "rounds": 3,
+  "workers": 30,
+  "timeout_seconds": 6,
+  "tls_host": "speed.cloudflare.com",
+  "download_bytes": 500000
+}
