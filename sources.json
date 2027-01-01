@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "description": "精选 Cloudflare IPv4 候选源。优先选择 BestCF 当前目录中标注高频更新、带测速或按三网区分的来源；来源本身不代表本机线路上的最终速度排名。",
-  "selection_policy": "Keep a compact mix of frequently refreshed three-carrier lists, small/mini lists, and a few aggregated top lists. Final quality is determined by local TCP/TLS and download tests.",
+  "description": "精选 Cloudflare IPv4 候选源。按 BestCF 当前页面上的更新频率、列表类型和运营商覆盖筛选；无法验证的来源不启用。来源本身不代表本机线路上的最终速度排名。",
+  "selection_policy": "12 active sources: frequently refreshed three-carrier lists, mini/global lists, pre-scanned top lists, and supplementary IPv4 feeds. Meishero entries are excluded because the currently listed raw GitHub paths return 404. Final quality is determined by local TCP/TLS and download tests.",
   "sources": [
     {
       "id": "wetest",
@@ -91,20 +91,6 @@
       "id": "joname_ipv4",
       "name": "Joname IPv4 聚合（每4小时更新）",
       "url": "https://raw.githubusercontent.com/joname1/BestCFip/refs/heads/main/ipv4.txt",
-      "default_port": 443,
-      "enabled": true
-    },
-    {
-      "id": "meishero_telecom",
-      "name": "Meishero 电信专用（每小时更新）",
-      "url": "https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_dianxin.txt",
-      "default_port": 443,
-      "enabled": true
-    },
-    {
-      "id": "meishero_mobile",
-      "name": "Meishero 移动专用（每小时更新）",
-      "url": "https://raw.githubusercontent.com/meishero/cf-bestip/refs/heads/main/best_ip_yidong.txt",
       "default_port": 443,
       "enabled": true
     }
