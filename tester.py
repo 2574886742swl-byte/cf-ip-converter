@@ -1,9 +1,16 @@
 #!/usr/bin/env python3
-"""Mainland-network Cloudflare IP tester. Python 3.11+, standard library only."""
+"""Three-stage Cloudflare IPv4 tester for the user's local network.
+
+Stage 1: TCP + TLS reachability for every candidate (no download payload).
+Stage 2: one small download for the fastest reachable candidates.
+Stage 3: repeated larger downloads for a small finalist set.
+Download throughput timing starts after the HTTP response headers are received,
+so TCP/TLS setup time is not folded into the download Mbps value.
+"""
 from __future__ import annotations
 
-import argparse
 import concurrent.futures
+import http.client
 import ipaddress
 import json
 import math
@@ -21,12 +28,11 @@ DEFAULT_CONFIG = ROOT / "tester-config.json"
 DEFAULT_INPUT = ROOT / "data" / "collected-ips.json"
 DEFAULT_OUT = ROOT / "data" / "speed-results.json"
 DEFAULT_HOST = "speed.cloudflare.com"
-DEFAULT_BYTES = 500_000
-MAX_READ = 2_000_000
+
 
 def load_candidates(path: Path) -> list[dict]:
     if not path.exists():
-        raise FileNotFoundError(f"找不到候选 IP 文件：{path}")
+        raise FileNotFoundError(f"Candidate IP file not found: {path}")
     if path.suffix.lower() == ".json":
         payload = json.loads(path.read_text(encoding="utf-8-sig"))
         rows = payload.get("records", []) if isinstance(payload, dict) else payload
@@ -38,7 +44,8 @@ def load_candidates(path: Path) -> list[dict]:
                 continue
             host, sep, port = value.partition(":")
             rows.append({"ip": host, "port": int(port) if sep else 443})
-    unique = {}
+
+    unique: dict[tuple[str, int], dict] = {}
     for row in rows:
         try:
             ip = str(ipaddress.IPv4Address(str(row["ip"]).strip()))
@@ -48,160 +55,367 @@ def load_candidates(path: Path) -> list[dict]:
         except (KeyError, ValueError, TypeError):
             continue
         key = (ip, port)
-        unique[key] = {"ip": ip, "port": port, "sources": row.get("sources", [])}
+        if key not in unique:
+            unique[key] = {"ip": ip, "port": port, "sources": row.get("sources", [])}
+        else:
+            merged = set(unique[key].get("sources", []))
+            merged.update(row.get("sources", []))
+            unique[key]["sources"] = sorted(merged)
     return list(unique.values())
 
-def percentile(values: list[float], p: float) -> float | None:
-    if not values:
-        return None
-    ordered = sorted(values)
-    index = (len(ordered) - 1) * p
-    lo, hi = math.floor(index), math.ceil(index)
-    return round(ordered[lo] * (hi - index) + ordered[hi] * (index - lo), 2) if lo != hi else round(ordered[lo], 2)
 
-def one_probe(candidate: dict, host: str, size: int, timeout: float) -> dict:
-    ip, port = candidate["ip"], candidate["port"]
-    started = time.perf_counter()
-    tcp_ms = tls_ms = None
-    downloaded = 0
-    status = None
-    error = None
+def open_tls(candidate: dict, host: str, timeout: float):
+    """Return TLS socket, TCP milliseconds, and TLS milliseconds."""
+    raw = None
     try:
         t0 = time.perf_counter()
-        raw = socket.create_connection((ip, port), timeout=timeout)
+        raw = socket.create_connection((candidate["ip"], candidate["port"]), timeout=timeout)
         tcp_ms = (time.perf_counter() - t0) * 1000
         context = ssl.create_default_context()
         context.check_hostname = True
         context.verify_mode = ssl.CERT_REQUIRED
         t1 = time.perf_counter()
-        with raw:
-            with context.wrap_socket(raw, server_hostname=host) as conn:
-                tls_ms = (time.perf_counter() - t1) * 1000
-                path = "/__down?" + urlencode({"bytes": size})
-                request = (
-                    f"GET {path} HTTP/1.1\r\nHost: {host}\r\n"
-                    "User-Agent: cf-ip-converter-mainland-tester/1.0\r\n"
-                    "Accept: */*\r\nConnection: close\r\n\r\n"
-                )
-                conn.settimeout(timeout)
-                conn.sendall(request.encode("ascii"))
-                chunks = bytearray()
-                while len(chunks) < MAX_READ:
-                    block = conn.recv(min(65536, MAX_READ - len(chunks)))
-                    if not block:
-                        break
-                    chunks.extend(block)
-                header, sep, body = bytes(chunks).partition(b"\r\n\r\n")
-                if not sep:
-                    raise ValueError("HTTP response header incomplete")
-                first = header.split(b"\r\n", 1)[0].decode("latin1", "replace")
-                try:
-                    status = int(first.split()[1])
-                except (IndexError, ValueError):
-                    raise ValueError(f"invalid HTTP status: {first}")
-                downloaded = len(body)
-                if status != 200:
-                    raise ValueError(f"HTTP {status}")
-                if downloaded == 0:
-                    raise ValueError("empty download body")
-        elapsed = time.perf_counter() - started
-        mbps = (downloaded * 8 / 1_000_000) / elapsed if elapsed > 0 else 0
-        return {"ok": True, "tcp_ms": round(tcp_ms, 2), "tls_ms": round(tls_ms, 2),
-                "latency_ms": round(tls_ms, 2), "download_bytes": downloaded,
-                "elapsed_seconds": round(elapsed, 3), "download_mbps": round(mbps, 3),
-                "http_status": status, "error": None}
-    except Exception as exc:
-        return {"ok": False, "tcp_ms": round(tcp_ms, 2) if tcp_ms is not None else None,
-                "tls_ms": round(tls_ms, 2) if tls_ms is not None else None,
-                "latency_ms": None, "download_bytes": downloaded,
-                "elapsed_seconds": round(time.perf_counter() - started, 3),
-                "download_mbps": 0, "http_status": status,
-                "error": f"{type(exc).__name__}: {exc}"[:240]}
+        conn = context.wrap_socket(raw, server_hostname=host)
+        tls_ms = (time.perf_counter() - t1) * 1000
+        conn.settimeout(timeout)
+        return conn, round(tcp_ms, 2), round(tls_ms, 2)
+    except Exception:
+        if raw is not None:
+            try:
+                raw.close()
+            except OSError:
+                pass
+        raise
 
-def score_results(rows: list[dict], rounds: int) -> None:
+
+def probe_tls(candidate: dict, host: str, timeout: float) -> dict:
+    conn = None
+    started = time.perf_counter()
+    tcp_ms = tls_ms = None
+    try:
+        conn, tcp_ms, tls_ms = open_tls(candidate, host, timeout)
+        return {"ok": True, "tcp_ms": tcp_ms, "tls_ms": tls_ms, "error": None}
+    except Exception as exc:
+        return {
+            "ok": False,
+            "tcp_ms": tcp_ms,
+            "tls_ms": tls_ms,
+            "elapsed_seconds": round(time.perf_counter() - started, 3),
+            "error": f"{type(exc).__name__}: {exc}"[:240],
+        }
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except OSError:
+                pass
+
+
+def probe_download(candidate: dict, host: str, size: int, timeout: float) -> dict:
+    """Download exact bytes and time only the HTTP response-body transfer."""
+    conn = None
+    tcp_ms = tls_ms = None
+    status = None
+    try:
+        conn, tcp_ms, tls_ms = open_tls(candidate, host, timeout)
+        path = "/__down?" + urlencode({"bytes": size})
+        request = (
+            f"GET {path} HTTP/1.1\r\n"
+            f"Host: {host}\r\n"
+            "User-Agent: cf-ip-converter-local-tester/2.0\r\n"
+            "Accept: */*\r\n"
+            "Accept-Encoding: identity\r\n"
+            "Connection: close\r\n\r\n"
+        )
+        conn.sendall(request.encode("ascii"))
+        response = http.client.HTTPResponse(conn)
+        response.begin()
+        status = response.status
+        if status != 200:
+            raise ValueError(f"HTTP {status}")
+
+        download_started = time.perf_counter()
+        body = response.read(size + 1)
+        download_seconds = max(time.perf_counter() - download_started, 1e-6)
+        downloaded = len(body)
+        if downloaded != size:
+            raise ValueError(f"incomplete download body ({downloaded}/{size} bytes)")
+        mbps = (downloaded * 8 / 1_000_000) / download_seconds
+        return {
+            "ok": True,
+            "tcp_ms": tcp_ms,
+            "tls_ms": tls_ms,
+            "download_bytes": downloaded,
+            "download_seconds": round(download_seconds, 4),
+            "download_mbps": round(mbps, 3),
+            "http_status": status,
+            "error": None,
+        }
+    except Exception as exc:
+        return {
+            "ok": False,
+            "tcp_ms": tcp_ms,
+            "tls_ms": tls_ms,
+            "download_bytes": 0,
+            "download_seconds": None,
+            "download_mbps": 0.0,
+            "http_status": status,
+            "error": f"{type(exc).__name__}: {exc}"[:240],
+        }
+    finally:
+        if conn is not None:
+            try:
+                conn.close()
+            except OSError:
+                pass
+
+
+def run_parallel(items: list[dict], workers: int, fn, progress_label: str, progress_step: int = 50) -> list[dict]:
+    if not items:
+        return []
+    results: list[dict | None] = [None] * len(items)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+        futures = {pool.submit(fn, item): index for index, item in enumerate(items)}
+        done = 0
+        for future in concurrent.futures.as_completed(futures):
+            index = futures[future]
+            try:
+                results[index] = future.result()
+            except Exception as exc:
+                results[index] = {"ok": False, "error": f"WorkerError: {exc}"[:240]}
+            done += 1
+            if done % progress_step == 0 or done == len(items):
+                print(f"  {progress_label}: {done}/{len(items)}")
+    return [
+        item if item is not None else {"ok": False, "error": "missing worker result"}
+        for item in results
+    ]
+
+
+def score_finalists(rows: list[dict], rounds: int, weights: dict) -> None:
     for row in rows:
-        probes = row["probes"]
-        successes = [p for p in probes if p["ok"]]
-        rate = len(successes) / rounds
-        latencies = [p["latency_ms"] for p in successes if p["latency_ms"] is not None]
-        speeds = [p["download_mbps"] for p in successes]
-        median_latency = statistics.median(latencies) if latencies else None
+        probes = row["stage3"]
+        successes = [p for p in probes if p.get("ok")]
+        speeds = [float(p["download_mbps"]) for p in successes]
+        tls_values = [float(p["tls_ms"]) for p in successes if p.get("tls_ms") is not None]
         median_speed = statistics.median(speeds) if speeds else 0.0
-        jitter = statistics.median([abs(x - median_latency) for x in latencies]) if latencies else None
-        # Scores are bounded and comparable within this test batch.
-        latency_score = max(0.0, 100.0 * (1.0 - median_latency / 1500.0)) if median_latency is not None else 0.0
-        stability_score = max(0.0, 100.0 * (1.0 - jitter / 500.0)) if jitter is not None else 0.0
-        speed_score = min(100.0, median_speed / 20.0 * 100.0) if successes else 0.0
-        total = rate * 35 + latency_score * 0.25 + stability_score * 0.25 + speed_score * 0.15
+        median_tls = statistics.median(tls_values) if tls_values else None
+        speed_mad = statistics.median([abs(v - median_speed) for v in speeds]) if speeds else None
+        relative_mad = speed_mad / median_speed if speed_mad is not None and median_speed > 0 else 1.0
+        success_rate = len(successes) / rounds if rounds else 0.0
+        latency_score = max(0.0, 100.0 * (1.0 - median_tls / 500.0)) if median_tls is not None else 0.0
+        stability_score = max(0.0, 100.0 * (1.0 - min(1.0, relative_mad))) if speeds else 0.0
+        speed_score = min(100.0, median_speed / 10.0 * 100.0) if speeds else 0.0
+        total = (
+            success_rate * 100.0 * weights["success_rate"]
+            + latency_score * weights["latency"]
+            + stability_score * weights["stability"]
+            + speed_score * weights["download_speed"]
+        )
         row.update({
-            "success_rate": round(rate, 4),
-            "median_latency_ms": round(median_latency, 2) if median_latency is not None else None,
-            "latency_mad_ms": round(jitter, 2) if jitter is not None else None,
+            "success_rate": round(success_rate, 4),
+            "median_tls_ms": round(median_tls, 2) if median_tls is not None else None,
             "median_download_mbps": round(median_speed, 3),
+            "download_speed_mad_mbps": round(speed_mad, 3) if speed_mad is not None else None,
             "score": round(total, 2),
             "successful_probes": len(successes),
             "total_probes": rounds,
+            "stage3_speed_score": round(speed_score, 2),
+            "stage3_latency_score": round(latency_score, 2),
+            "stage3_stability_score": round(stability_score, 2),
         })
-    rows.sort(key=lambda r: (r["score"], r["success_rate"], -(r["median_latency_ms"] or 999999)), reverse=True)
+    rows.sort(
+        key=lambda r: (r["score"], r["success_rate"], r["median_download_mbps"]),
+        reverse=True,
+    )
     for index, row in enumerate(rows, 1):
         row["rank"] = index
 
+
+def write_rank_file(path: Path, rows: list[dict], field: str, suffix: str) -> None:
+    path.write_text(
+        "".join(f'{row["ip"]}:{row["port"]}#{suffix}-{row[field]}\n' for row in rows),
+        encoding="utf-8",
+    )
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="大陆网络 Cloudflare IPv4 多轮测速")
-    parser.add_argument("--config", type=Path, default=DEFAULT_CONFIG)
-    parser.add_argument("--input", type=Path)
-    parser.add_argument("--output", type=Path)
-    args = parser.parse_args()
-    config = json.loads(args.config.read_text(encoding="utf-8-sig")) if args.config.exists() else {}
-    input_path = args.input or ROOT / config.get("input_file", str(DEFAULT_INPUT.relative_to(ROOT)))
-    output_path = args.output or ROOT / config.get("output_file", str(DEFAULT_OUT.relative_to(ROOT)))
-    rounds = max(1, min(10, int(config.get("rounds", 3))))
-    workers = max(1, min(100, int(config.get("workers", 30))))
-    timeout = max(2.0, min(30.0, float(config.get("timeout_seconds", 6))))
+    config = json.loads(DEFAULT_CONFIG.read_text(encoding="utf-8-sig")) if DEFAULT_CONFIG.exists() else {}
+    input_path = ROOT / config.get("input_file", str(DEFAULT_INPUT.relative_to(ROOT)))
+    output_path = ROOT / config.get("output_file", str(DEFAULT_OUT.relative_to(ROOT)))
     host = str(config.get("tls_host", DEFAULT_HOST))
-    size = max(100_000, min(1_500_000, int(config.get("download_bytes", DEFAULT_BYTES))))
+
+    stage1_workers = max(1, min(100, int(config.get("stage1_workers", 60))))
+    stage1_timeout = max(1.5, min(15.0, float(config.get("stage1_timeout_seconds", 3.5))))
+    stage2_count = max(10, min(300, int(config.get("stage2_candidates", 120))))
+    stage2_workers = max(1, min(50, int(config.get("stage2_workers", 16))))
+    stage2_timeout = max(2.0, min(20.0, float(config.get("stage2_timeout_seconds", 6))))
+    stage2_bytes = max(32_000, min(512_000, int(config.get("stage2_download_bytes", 128_000))))
+    stage3_count = max(5, min(100, int(config.get("stage3_candidates", 25))))
+    stage3_rounds = max(2, min(5, int(config.get("stage3_rounds", 3))))
+    stage3_workers = max(1, min(30, int(config.get("stage3_workers", 8))))
+    stage3_timeout = max(3.0, min(30.0, float(config.get("stage3_timeout_seconds", 8))))
+    stage3_bytes = max(128_000, min(1_500_000, int(config.get("stage3_download_bytes", 512_000))))
+    weights = config.get("score_weights", {
+        "success_rate": 0.30, "latency": 0.20, "stability": 0.15, "download_speed": 0.35
+    })
+    required_weights = {"success_rate", "latency", "stability", "download_speed"}
+    if set(weights) != required_weights or not math.isclose(
+        sum(float(v) for v in weights.values()), 1.0, rel_tol=0, abs_tol=1e-6
+    ):
+        raise ValueError("score_weights must contain the four score keys and sum to 1.0")
+
     candidates = load_candidates(input_path)
     if not candidates:
-        raise RuntimeError("候选列表为空；请先运行采集流程或检查输入文件。")
-    print(f"候选 IP：{len(candidates)}；轮数：{rounds}；并发：{workers}；目标：{host}")
-    rows = [{"ip": c["ip"], "port": c["port"], "sources": c["sources"], "probes": []} for c in candidates]
-    for round_no in range(1, rounds + 1):
-        print(f"\n第 {round_no}/{rounds} 轮...")
-        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
-            futures = {pool.submit(one_probe, c, host, size, timeout): i for i, c in enumerate(candidates)}
-            done = 0
-            for future in concurrent.futures.as_completed(futures):
-                rows[futures[future]]["probes"].append(future.result())
-                done += 1
-                if done % 25 == 0 or done == len(candidates):
-                    print(f"  已完成 {done}/{len(candidates)}")
-    score_results(rows, rounds)
-    successful = sum(1 for r in rows if r["success_rate"] > 0)
+        raise RuntimeError("Candidate list is empty. Run the collector first.")
+
+    rows = [
+        {
+            "ip": c["ip"],
+            "port": c["port"],
+            "sources": c.get("sources", []),
+            "stage1": None,
+            "stage2": None,
+            "stage3": [],
+        }
+        for c in candidates
+    ]
+    print(f"Candidates: {len(rows)} | Target: {host}")
+
+    print("\nStage 1/3: TCP + TLS reachability (no download payload)...")
+    stage1_results = run_parallel(
+        candidates,
+        stage1_workers,
+        lambda c: probe_tls(c, host, stage1_timeout),
+        "TLS checks completed",
+        50,
+    )
+    for row, result in zip(rows, stage1_results):
+        row["stage1"] = result
+
+    reachable = [row for row in rows if row["stage1"].get("ok")]
+    reachable.sort(key=lambda r: r["stage1"].get("tls_ms", float("inf")))
+    stage2_rows = reachable[:stage2_count]
+    print(
+        f"\nStage 1 result: {len(reachable)}/{len(rows)} reachable; "
+        f"Stage 2 candidates: {len(stage2_rows)}"
+    )
+
+    print(f"\nStage 2/3: {stage2_bytes:,}-byte download screening...")
+    stage2_results = run_parallel(
+        stage2_rows,
+        stage2_workers,
+        lambda row: probe_download(row, host, stage2_bytes, stage2_timeout),
+        "Download screens completed",
+        25,
+    )
+    for row, result in zip(stage2_rows, stage2_results):
+        row["stage2"] = result
+
+    stage2_pass = [row for row in stage2_rows if row["stage2"].get("ok")]
+
+    def preliminary_score(row: dict) -> float:
+        speed = float(row["stage2"].get("download_mbps", 0.0))
+        tls = float(row["stage2"].get("tls_ms") or row["stage1"].get("tls_ms") or 9999)
+        speed_score = min(100.0, speed / 10.0 * 100.0)
+        latency_score = max(0.0, 100.0 * (1.0 - tls / 500.0))
+        return speed_score * 0.75 + latency_score * 0.25
+
+    stage2_pass.sort(key=preliminary_score, reverse=True)
+    finalists = stage2_pass[:stage3_count]
+    print(
+        f"\nStage 2 result: {len(stage2_pass)} successful; "
+        f"Stage 3 finalists: {len(finalists)}"
+    )
+
+    print(
+        f"\nStage 3/3: {stage3_rounds} rounds x "
+        f"{stage3_bytes:,} bytes for finalists..."
+    )
+    for round_no in range(1, stage3_rounds + 1):
+        print(f"  Finalist round {round_no}/{stage3_rounds}...")
+        results = run_parallel(
+            finalists,
+            stage3_workers,
+            lambda row: probe_download(row, host, stage3_bytes, stage3_timeout),
+            "Finalist tests completed",
+            10,
+        )
+        for row, result in zip(finalists, results):
+            row["stage3"].append(result)
+
+    score_finalists(finalists, stage3_rounds, weights)
+    overall = [row for row in finalists if row["successful_probes"] > 0]
+    overall.sort(key=lambda row: row["rank"])
+    by_speed = sorted(overall, key=lambda row: row["median_download_mbps"], reverse=True)
+    by_stability = sorted(
+        overall,
+        key=lambda row: (
+            row["success_rate"],
+            row["stage3_stability_score"],
+            -(row["median_tls_ms"] or 999999),
+        ),
+        reverse=True,
+    )
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "measurement_location": "user_local_mainland_network",
+        "measurement_scope": "This device and its current ISP/network route only.",
         "tls_host": host,
-        "download_bytes_requested": size,
-        "rounds": rounds,
         "candidate_count": len(rows),
-        "candidates_with_success": successful,
-        "score_weights": {"success_rate": 0.35, "latency": 0.25, "stability": 0.25, "download_speed": 0.15},
-        "note": "Results reflect only this device and its current ISP/network route; not a universal mainland ranking.",
+        "stage1_reachable": len(reachable),
+        "stage2_tested": len(stage2_rows),
+        "stage2_successful": len(stage2_pass),
+        "stage3_finalists": len(finalists),
+        "stage3_rounds": stage3_rounds,
+        "stage2_download_bytes": stage2_bytes,
+        "stage3_download_bytes": stage3_bytes,
+        "estimated_payload_bytes_max": (
+            stage2_count * stage2_bytes
+            + stage3_count * stage3_rounds * stage3_bytes
+        ),
+        "score_weights": weights,
+        "download_timing_note": (
+            "Download Mbps is measured only while reading the HTTP response body, "
+            "after TCP/TLS setup and HTTP headers; handshake time is excluded."
+        ),
         "results": rows,
+        "finalists": overall,
+        "top_speed": by_speed[:10],
+        "top_stable": by_stability[:10],
     }
     output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    top = [r for r in rows if r["success_rate"] > 0][:10]
     top_path = output_path.with_name("top10.txt")
-    top_path.write_text("".join(f'{r["ip"]}:{r["port"]}#score-{r["score"]}\n' for r in top), encoding="utf-8")
-    print(f"\n完成：{successful}/{len(rows)} 个 IP 至少成功一次")
-    print(f"结果：{output_path}\n前十：{top_path}")
-    print("注意：这是当前电脑/运营商/网络线路的实测结果。")
+    speed_path = output_path.with_name("top-speed.txt")
+    stable_path = output_path.with_name("top-stable.txt")
+    subscription_path = output_path.with_name("subscription.txt")
+
+    write_rank_file(top_path, overall[:10], "score", "score")
+    write_rank_file(speed_path, by_speed[:10], "median_download_mbps", "mbps")
+    write_rank_file(stable_path, by_stability[:10], "stage3_stability_score", "stability")
+    subscription_path.write_text(
+        "".join(
+            f'{row["ip"]}:{row["port"]}#CF-best-{index:02d}\n'
+            for index, row in enumerate(overall[:20], 1)
+        ),
+        encoding="utf-8",
+    )
+
+    print("\nTesting complete.")
+    print(f"Stage 1 reachable: {len(reachable)}/{len(rows)}")
+    print(f"Stage 2 successful: {len(stage2_pass)}/{len(stage2_rows)}")
+    print(f"Finalists with Stage 3 success: {len(overall)}/{len(finalists)}")
+    print(f"Overall ranking: {top_path}")
+    print(f"Speed ranking: {speed_path}")
+    print(f"Stability ranking: {stable_path}")
+    print(f"IP:port list: {subscription_path}")
     return 0
+
 
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
     except Exception as exc:
-        print(f"错误：{exc}", file=sys.stderr)
+        print(f"ERROR: {exc}", file=sys.stderr)
         raise SystemExit(1)
