@@ -1,9 +1,22 @@
 {
   "input_file": "data/collected-ips.json",
   "output_file": "data/speed-results.json",
-  "rounds": 3,
-  "workers": 30,
-  "timeout_seconds": 6,
   "tls_host": "speed.cloudflare.com",
-  "download_bytes": 500000
+  "stage1_workers": 60,
+  "stage1_timeout_seconds": 3.5,
+  "stage2_candidates": 120,
+  "stage2_workers": 16,
+  "stage2_timeout_seconds": 6,
+  "stage2_download_bytes": 128000,
+  "stage3_candidates": 25,
+  "stage3_rounds": 3,
+  "stage3_workers": 8,
+  "stage3_timeout_seconds": 8,
+  "stage3_download_bytes": 512000,
+  "score_weights": {
+    "success_rate": 0.30,
+    "latency": 0.20,
+    "stability": 0.15,
+    "download_speed": 0.35
+  }
 }
