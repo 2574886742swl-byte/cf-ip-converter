@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "description": "公开 Cloudflare 优选 IPv4 数据源。仅收集公开文本列表；不将随机 API 结果直接视为优选排名。",
+  "description": "从 BestCF 页面列出的公开 IPv4 文本源聚合候选 IP。来源列表可配置；此阶段只负责采集，不代表大陆网络实测排名。",
   "sources": [
     {
       "id": "cf_ip_screener",
@@ -167,6 +167,90 @@
       "id": "jiechaocc",
       "name": "JieChaoCC优选列表",
       "url": "https://raw.githubusercontent.com/JieChaoCC/cf-ip-auto/refs/heads/main/data/ipapi.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "uouin_all",
+      "name": "UOUIN全量",
+      "url": "https://bestcf.pages.dev/uouin/all.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "mia_ipv4",
+      "name": "Mia IPv4",
+      "url": "https://bestcf.pages.dev/xinyitang3/ipv4.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "lzj_all",
+      "name": "LZJ全量",
+      "url": "https://bestcf.pages.dev/lzj/all.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "cfyes_ipv4",
+      "name": "CFYes IPv4",
+      "url": "https://bestcf.pages.dev/cfyes/ipv4.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "mjz_unicom",
+      "name": "MJZ联通",
+      "url": "https://cf.junzhen.qzz.io/best_ips.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "mjz_telecom",
+      "name": "MJZ电信",
+      "url": "https://cf.junzhen.qzz.io/best_ips_bj.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "ss_mobile",
+      "name": "SS移动",
+      "url": "https://raw.githubusercontent.com/svip-s/cloudflare_ip/refs/heads/main/best_ips.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "lz_telecom",
+      "name": "LZ电信",
+      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/best_ips.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "lz_unicom",
+      "name": "LZ联通",
+      "url": "https://raw.githubusercontent.com/love-ztm/cfip/refs/heads/main/ubest_ips.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "zhixuan_ipv4",
+      "name": "ZhiXuan IPv4",
+      "url": "https://bestcf.pages.dev/zhixuanwang/ipv4-onlyip.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "ipscan_pages",
+      "name": "Yuanxiawan ipscan-pages",
+      "url": "https://raw.githubusercontent.com/yuanxiawan/ipscan-pages/refs/heads/main/output/ips.txt",
+      "default_port": 443,
+      "enabled": true
+    },
+    {
+      "id": "cmliu_addresses",
+      "name": "CM 3地址列表",
+      "url": "https://raw.githubusercontent.com/cmliu/WorkerVless2sub/refs/heads/main/addressesapi.txt",
       "default_port": 443,
       "enabled": true
     }
