@@ -109,6 +109,27 @@ class TesterTests(unittest.TestCase):
             [("10.0.0.2", 443), ("10.0.0.3", 443), ("10.0.0.4", 443)],
         )
 
+    def test_finalist_sampling_reserves_region_coverage(self):
+        rows = [
+            {
+                "ip": "10.0.1.1", "port": 443, "regions": [], "source_groups": ["core"],
+                "source_details": [], "sources": [], "preliminary": 100,
+            },
+            {
+                "ip": "10.0.1.2", "port": 443, "regions": ["JP"], "source_groups": ["regional"],
+                "source_details": [], "sources": [], "preliminary": 70,
+            },
+            {
+                "ip": "10.0.1.3", "port": 443, "regions": ["HK"], "source_groups": ["regional"],
+                "source_details": [], "sources": [], "preliminary": 60,
+            },
+        ]
+        selected = tester.select_diverse_finalists(rows, 2, lambda row: row["preliminary"])
+        self.assertEqual(
+            {(row["ip"], row["port"]) for row in selected},
+            {("10.0.1.2", 443), ("10.0.1.3", 443)},
+        )
+
     def _run_download_response(self, response: bytes, expected_bytes: int):
         client, server = socket.socketpair()
 
