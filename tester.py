@@ -122,6 +122,20 @@ def probe_tls(candidate: dict, host: str, timeout: float) -> dict:
                 pass
 
 
+def classify_download_error(exc: Exception, http_status: int | None) -> str:
+    if http_status is not None:
+        return "http_error"
+    if isinstance(exc, (socket.timeout, TimeoutError)):
+        return "timeout"
+    if isinstance(exc, ssl.SSLError):
+        return "tls_error"
+    if isinstance(exc, (ConnectionError, OSError)):
+        return "network_error"
+    if isinstance(exc, ValueError) and "incomplete download body" in str(exc):
+        return "incomplete_body"
+    return "protocol_or_other_error"
+
+
 def probe_download(candidate: dict, host: str, size: int, timeout: float) -> dict:
     """Download exact bytes and time only the HTTP response-body transfer."""
     conn = None
@@ -160,6 +174,7 @@ def probe_download(candidate: dict, host: str, size: int, timeout: float) -> dic
             "download_seconds": round(download_seconds, 4),
             "download_mbps": round(mbps, 3),
             "http_status": status,
+            "failure_category": None,
             "error": None,
         }
     except Exception as exc:
@@ -171,6 +186,7 @@ def probe_download(candidate: dict, host: str, size: int, timeout: float) -> dic
             "download_seconds": None,
             "download_mbps": 0.0,
             "http_status": status,
+            "failure_category": classify_download_error(exc, status),
             "error": f"{type(exc).__name__}: {exc}"[:240],
         }
     finally:
@@ -215,12 +231,16 @@ def score_finalists(rows: list[dict], rounds: int, weights: dict) -> None:
         relative_mad = speed_mad / median_speed if speed_mad is not None and median_speed > 0 else 1.0
         success_rate = len(successes) / rounds if rounds else 0.0
         latency_score = max(0.0, 100.0 * (1.0 - median_tls / 500.0)) if median_tls is not None else 0.0
-        stability_score = max(0.0, 100.0 * (1.0 - min(1.0, relative_mad))) if speeds else 0.0
+        # Consistency measures variation only. Usable stability also accounts
+        # for repeat success and avoids rewarding consistently unusable speeds.
+        consistency_score = max(0.0, 100.0 * (1.0 - min(1.0, relative_mad))) if speeds else 0.0
+        speed_adequacy = min(1.0, median_speed / 2.0) if speeds else 0.0
+        usable_stability_score = consistency_score * success_rate * speed_adequacy
         speed_score = min(100.0, median_speed / 20.0 * 100.0) if speeds else 0.0
         total = (
             success_rate * 100.0 * weights["success_rate"]
             + latency_score * weights["latency"]
-            + stability_score * weights["stability"]
+            + usable_stability_score * weights["stability"]
             + speed_score * weights["download_speed"]
         )
         row.update({
@@ -233,7 +253,9 @@ def score_finalists(rows: list[dict], rounds: int, weights: dict) -> None:
             "total_probes": rounds,
             "stage3_speed_score": round(speed_score, 2),
             "stage3_latency_score": round(latency_score, 2),
-            "stage3_stability_score": round(stability_score, 2),
+            "stage3_stability_score": round(consistency_score, 2),
+            "usable_stability_score": round(usable_stability_score, 2),
+            "speed_adequacy_factor": round(speed_adequacy, 3),
         })
     rows.sort(
         key=lambda r: (r["score"], r["success_rate"], r["median_download_mbps"]),
@@ -306,15 +328,23 @@ def select_diverse_finalists(
     limit: int,
     score_fn,
 ) -> list[dict]:
-    """Reserve finalist slots for available regions and source classes first."""
+    """Select strong candidates first, then add qualified regional/source diversity.
+
+    Diversity labels are hints, not quality measurements. A labelled candidate
+    must reach 55% of the best preliminary score before receiving a reserved slot.
+    Remaining slots are filled strictly by preliminary performance.
+    """
     ordered = sorted(rows, key=score_fn, reverse=True)
+    if not ordered or limit <= 0:
+        return []
+    quality_floor = score_fn(ordered[0]) * 0.55
     selected: list[dict] = []
     selected_keys: set[tuple[str, int]] = set()
 
     def add_best(predicate) -> None:
         for row in ordered:
             key = (row["ip"], row["port"])
-            if key not in selected_keys and predicate(row):
+            if key not in selected_keys and score_fn(row) >= quality_floor and predicate(row):
                 selected.append(row)
                 selected_keys.add(key)
                 return
@@ -354,7 +384,7 @@ def main() -> int:
     stage2_workers = max(1, min(50, int(config.get("stage2_workers", 16))))
     stage2_timeout = max(2.0, min(20.0, float(config.get("stage2_timeout_seconds", 6))))
     stage2_bytes = max(32_000, min(512_000, int(config.get("stage2_download_bytes", 128_000))))
-    stage3_count = max(5, min(100, int(config.get("stage3_candidates", 25))))
+    stage3_count = max(5, min(100, int(config.get("stage3_candidates", 40))))
     stage3_rounds = max(2, min(5, int(config.get("stage3_rounds", 3))))
     stage3_workers = max(1, min(30, int(config.get("stage3_workers", 8))))
     stage3_timeout = max(3.0, min(30.0, float(config.get("stage3_timeout_seconds", 8))))
@@ -457,6 +487,7 @@ def main() -> int:
     by_stability = sorted(
         overall,
         key=lambda row: (
+            row["usable_stability_score"],
             row["success_rate"],
             row["stage3_stability_score"],
             -(row["median_tls_ms"] or 999999),
@@ -508,6 +539,11 @@ def main() -> int:
         "finalists": overall,
         "top_speed": by_speed[:10],
         "top_stable": by_stability[:10],
+        "stability_metric_note": (
+            "stage3_stability_score is speed consistency only (lower variation is better); "
+            "usable_stability_score additionally factors repeat success and speed adequacy "
+            "(reaches full speed adequacy at 2 Mbps). The top-stable file uses usable stability."
+        ),
     }
     output_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     top_path = output_path.with_name("top10.txt")
@@ -517,7 +553,7 @@ def main() -> int:
 
     write_rank_file(top_path, overall[:10], "score", "score")
     write_rank_file(speed_path, by_speed[:10], "median_download_mbps", "mbps")
-    write_rank_file(stable_path, by_stability[:10], "stage3_stability_score", "stability")
+    write_rank_file(stable_path, by_stability[:10], "usable_stability_score", "usable-stability")
     for region, region_rows in regional_rankings.items():
         if region_rows:
             write_rank_file(
