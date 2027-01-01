@@ -4,9 +4,11 @@ Cloudflare IP format converter
 
 [**订阅分类目录与直链**](output/README.md) · [RouteRank 源码与运行说明](RouteRank/README.md) · [下载仓库 ZIP](https://github.com/2574886742swl-byte/cf-ip-converter/archive/refs/heads/main.zip)
 
-## Windows 控制台
+## Windows 控制台 3.0
 
 解压仓库 ZIP，进入 RouteRank 文件夹，双击 **RouteRank.pyw** 即可在浏览器中管理本机任务。需要 Python 3.10+。详见[控制台说明](RouteRank/README.md)。
+
+每日增量，满 7 天自动全量。按需要选择 [历史合格池](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/all.txt)、[本轮合格](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/latest.txt) 或 [初筛通过](https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/quick.txt)。初筛通过不保证复测合格。
 
 ## EdgeTunnel 常用订阅
 

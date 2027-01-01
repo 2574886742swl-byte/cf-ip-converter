@@ -20,20 +20,48 @@ def discover(urls,registry):
     return report
 
 def refresh(d):
+    from network_mode import opener,proxy
+    from urllib.error import HTTPError
+    from urllib.request import Request
     cfg=json.loads(read(ROOT/'sources.json'))
     reg=cfg['sources']
-    urls=json.loads(read(ROOT/'catalog.json'))
-    try:
-        with urlopen('https://bestcf.pages.dev/',timeout=10) as r:
-            page=html.unescape(r.read(4000000).decode('utf8','replace'))
-        urls+=re.findall(r'https://[\w.-]+/[\w./-]+\.txt(?![?\w])',page)
-    except OSError as e: print('Catalog fallback:',type(e).__name__)
     extra=ROOT/'discovered.json'
-    if extra.exists(): urls+=json.loads(read(extra))
-    report=discover(urls,reg)
-    save(extra,sorted(set(urls)))
+    known=set(json.loads(read(ROOT/'catalog.json')))|{s['url'] for s in reg}
+    urls=set(json.loads(read(extra))) if extra.exists() else set()
+    prior=known|urls
+    found=set()
+    checks=[]
+    client=opener(proxy())
+    for attempt in range(2):
+        try:
+            req=Request('https://bestcf.pages.dev/',headers={'User-Agent':'RouteRank/2.9 (catalog reader)','Accept':'text/html'})
+            with client.open(req,timeout=10) as r:
+                page=html.unescape(r.read(4000000).decode('utf8','replace'))
+                found=set(re.findall(r'https://[\w.-]+/[\w./-]+\.txt(?![?\w])',page))
+                checks.append(dict(http=r.status,links=len(found)))
+                print(f'BestCF 首页 HTTP {r.status}，识别到 {len(found)} 个 TXT 链接',flush=True)
+            break
+        except HTTPError as e:
+            checks.append(dict(http=e.code,retry_after=e.headers.get('Retry-After') if e.headers else None))
+            print('BestCF 首页 HTTP',e.code,flush=True)
+            e.close()
+            if e.code not in (408,500,502,503,504) or checks[-1]['retry_after']: break
+        except OSError as e:
+            detail=type(getattr(e,'reason',e)).__name__
+            checks.append(dict(error=detail))
+            print('BestCF 首页失败',detail,flush=True)
+        if not attempt: time.sleep(2)
+    added=found-prior
+    report=discover(urls|found|set(json.loads(read(ROOT/'catalog.json'))),reg)
+    enabled=sum(x['url'] in added and x['status']=='new' for x in report)
+    rec=dict(attempts=checks,fallback=not found,new_links=len(added),new_enabled=enabled)
+    save(d/'catalog-status.json',rec)
+    if not found: print('未获取有效目录，继续沿用已知来源。',flush=True)
+    else: print(f'首次发现 {len(added)} 个链接，其中新增启用 {enabled} 个来源。',flush=True)
+    save(extra,sorted(urls|found))
     save(d/'discovery.json',report)
     save(d/'sources.json',cfg)
+    return rec
 
 def health(d):
     db=ROOT/'health.json'

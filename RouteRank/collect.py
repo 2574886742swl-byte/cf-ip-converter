@@ -36,6 +36,9 @@ def source_metadata(source: dict) -> dict:
     return {key: source.get(key) for key in META_FIELDS if source.get(key) is not None}
 
 
+import os,hashlib
+from urllib.request import build_opener, ProxyHandler
+PROXY=os.environ.get('RR_LOOPBACK','')
 def parse_source(source: dict) -> dict:
     result = {
         "id": source["id"],
@@ -53,7 +56,8 @@ def parse_source(source: dict) -> dict:
             source["url"],
             headers={"User-Agent": "cf-ip-converter/2.0 (+public-list-collector)"},
         )
-        with urlopen(request, timeout=TIMEOUT_SECONDS) as response:
+        client=build_opener(ProxyHandler({'http':PROXY,'https':PROXY} if PROXY else {}))
+        with client.open(request, timeout=TIMEOUT_SECONDS) as response:
             body = response.read(MAX_RESPONSE_BYTES + 1)
         if len(body) > MAX_RESPONSE_BYTES:
             raise ValueError(f"response exceeds {MAX_RESPONSE_BYTES} bytes")
@@ -99,6 +103,25 @@ def parse_source(source: dict) -> dict:
     return result
 
 
+def fetch(source):
+    item=parse_source(source)
+    if not item['ok']:
+        item=parse_source(source)
+    cache=ROOT.parent.parent/'source-cache'
+    if ROOT.parent.name!='runs': return item
+    cache.mkdir(exist_ok=True)
+    path=cache/(hashlib.sha256((item['id']+item['url']).encode()).hexdigest()+'.json')
+    if item['count']:
+        tmp=path.with_suffix('.tmp')
+        tmp.write_text(json.dumps(item['records']),encoding='utf8')
+        tmp.replace(path)
+    elif path.is_file() and 0<=time.time()-path.stat().st_mtime<=86400:
+        try:
+            item['records']=json.loads(path.read_text(encoding='utf8'))
+            item['cached_at']=datetime.fromtimestamp(path.stat().st_mtime,timezone.utc).isoformat()
+        except (OSError,ValueError): pass
+    return item
+
 def main() -> int:
     config = json.loads(CONFIG.read_text(encoding="utf-8"))
     registered_sources = config.get("sources", [])
@@ -114,7 +137,7 @@ def main() -> int:
     started = time.time()
     results = []
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
-        futures = {pool.submit(parse_source, source): source for source in sources}
+        futures = {pool.submit(fetch, source): source for source in sources}
         for future in as_completed(futures):
             results.append(future.result())
     results.sort(key=lambda item: item["id"])
@@ -187,6 +210,8 @@ def main() -> int:
         "enabled_source_count": len(sources),
         "disabled_source_count": len(disabled_sources),
         "successful_sources": successful_sources,
+        "cached_count": sum('cached_at' in x for x in results),
+        "cache_dates": {x['id']:x['cached_at'] for x in results if 'cached_at' in x},
         "failed_or_empty_sources": [
             {
                 "id": item["id"],

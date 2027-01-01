@@ -1,4 +1,4 @@
-"""Windows local ranking pipeline. No uploads."""
+"""Windows ranking pipeline with optional Git publication."""
 import base64, csv, http.client, ipaddress, json, math, os, re, shutil
 import socket, ssl, statistics, subprocess, sys, time
 from pathlib import Path
@@ -220,7 +220,7 @@ def generate(out):
     from verify import node,check
     t=ROOT/'template.txt'
     if not t.exists() or not read(t).strip():
-        print('Ranking only. Add template.txt for a subscription.')
+        print('优选源已生成。未配置个人模板，跳过可选的本机节点订阅。')
         return
     template=read(t).strip()
     keys=diversify(read(out/'all-ranked.txt').splitlines())
@@ -268,7 +268,13 @@ def fresh(d,cfg):
                 w.writerow([x['ip'],x['port'],v['ttfb'],'+'.join(x['regions']) or 'unknown',v.get('colo',''),''])
 
 def main(mode):
-    import feeds
+    import feeds, network_mode
+    if mode=='catalog':
+        folder=RUNS/datetime.now().strftime('%Y%m%d-%H%M%S-%f')
+        folder.mkdir(parents=True)
+        rec=feeds.refresh(folder)
+        if rec['fallback']: raise RuntimeError('首页未更新，已保留原目录。详情见 catalog-status.json')
+        return
     if mode=='publish':
         from publish import publish
         return publish(ROOT/'BestCF-IP.zip')
@@ -291,11 +297,20 @@ def main(mode):
         if full: cfg['limit']=0
         save(d/'settings.json',cfg)
         write(d/'mode',mode)
-        if mode=='run':
+        if mode in ('run','check'):
+            addr=network_mode.proxy()
+            print('采集代理',addr or '未检测到本机 HTTP 代理',flush=True)
             feeds.refresh(d)
             shutil.copy(ROOT/'collect.py',d)
-            rc=subprocess.run([sys.executable,'collect.py'],cwd=d)
+            rc=subprocess.run([sys.executable,'collect.py'],cwd=d,env={**os.environ,'RR_LOOPBACK':addr})
             if (d/'data/collected-ips.json').exists(): feeds.health(d)
+            stats=json.loads(read(d/'data/collected-ips.json'))
+            save(ROOT/'source-report.json',{k:stats[k] for k in ('successful_sources','enabled_source_count','cached_count')})
+            if mode=='check':
+                try: print(network_mode.guard(stats),flush=True)
+                except RuntimeError as e: print('来源提醒：',e,flush=True)
+            else: print(network_mode.guard(stats),flush=True)
+            if mode=='check': return
             rc.check_returncode()
         else:
             source=ROOT/'data'
@@ -308,6 +323,10 @@ def main(mode):
     if mode=='audit': return audit(d)
     if cfg['rounds']<3 or min(cfg['bytes'],cfg['quick_bytes'])<1: raise ValueError('Check settings')
     write(active,d.name)
+    if (d/'data/collected-ips.json').exists():
+        source_info=json.loads(read(d/'data/collected-ips.json'))
+        if 'sources' in source_info: network_mode.guard(source_info)
+    print('测速使用原生套接字，未指定 HTTP 代理。请确认 TUN 已关闭。',flush=True)
     if mode=='run': fresh(d,cfg)
     pool,ok=audit(d)
     rank(d,pool,ok,cfg)
@@ -321,13 +340,17 @@ if __name__=='__main__':
         try: msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
         except OSError: sys.exit('RouteRank is already running.')
     mode=sys.argv[1] if len(sys.argv)>1 else 'run'
-    def sync():
-        main('run')
+    def sync(task='run'):
+        main(task)
         main('publish')
     if mode=='sync': sync()
     elif mode in ('auto','sync-auto'):
         while True:
-            try: sync() if mode=='sync-auto' else main('run')
+            try:
+                from history_db import full_due
+                task='full' if full_due(ROOT) else 'run'
+                print('计划任务：'+('每周全量' if task=='full' else '每日增量'),flush=True)
+                sync(task) if mode=='sync-auto' else main(task)
             except Exception as err: print('Update failed:',err)
             print('Next update in 24 hours. Ctrl+C to stop.',flush=True)
             time.sleep(86400)

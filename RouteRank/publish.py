@@ -5,6 +5,7 @@ from portal import places
 REMOTE='https://github.com/2574886742swl-byte/cf-ip-converter.git'
 ALLOWED={x[0]+'.txt' for x in places.values()}|{'OTHER.txt','mix.txt','all.txt','top10.txt','top30.txt'}
 from categories import NAMES
+ALLOWED.update({'latest.txt','quick.txt'})
 ALLOWED.update(n+'.txt' for n in NAMES)
 def validated(path):
     data={}
@@ -17,8 +18,14 @@ def validated(path):
             seen=set()
             for line in buf.decode().splitlines():
                 m=re.fullmatch(r'([0-9.]+):([0-9]{1,5})#RouteRank \| ([一-鿿]+) \| ([A-Z]{3}) \| [0-9]+ms \| ([0-9]{1,3})%',line)
-                if not m: raise ValueError('Unexpected feed format')
-                ip,port,label,colo,rate=m.groups()
+                if name=='quick.txt':
+                    m=re.fullmatch(r'([0-9.]+):([0-9]{1,5})#初筛 \| ([一-鿿]+) \| ([A-Z]{3}) \| [0-9]+ms',line)
+                    if not m: raise ValueError('Invalid quick feed')
+                    ip,port,label,colo=m.groups()
+                    rate=0
+                else:
+                    if not m: raise ValueError('Unexpected feed format')
+                    ip,port,label,colo,rate=m.groups()
                 code,expected=places.get(colo,('OTHER','其他'))
                 if label!=expected or int(rate)>100 or not 1<=int(port)<=65535 or not ipaddress.IPv4Address(ip).is_global or ip in ('0.0.0.0',): raise ValueError('Invalid entry')
                 if len(name)==6 and name!=code+'.txt': raise ValueError('Region mismatch')
@@ -27,17 +34,19 @@ def validated(path):
             data[name]=buf
     if not {'mix.txt','top10.txt','top30.txt','all.txt'}<=data.keys() or len(data['mix.txt'].splitlines())<10: raise ValueError('Too few results; previous feeds retained')
     allrows=set(data['all.txt'].splitlines())
-    if any(not set(v.splitlines())<=allrows for v in data.values()): raise ValueError('Inconsistent feeds')
+    if any(not set(v.splitlines())<=allrows for n,v in data.items() if n!='quick.txt'): raise ValueError('Inconsistent feeds')
     return data
 
 def publish(path,remote=REMOTE):
     from directory import render
     data=validated(path)
+    from network_mode import proxy
+    addr=proxy() if remote==REMOTE else ''
     data["README.md"]=render(data)
     if not shutil.which('git'): raise RuntimeError('Install Git for Windows, then retry publish.bat')
     with tempfile.TemporaryDirectory() as tmp:
         def git(*args,buf=None):
-            return subprocess.run(['git','-C',tmp,*args],input=buf,stdout=subprocess.PIPE,check=True).stdout.decode().strip()
+            return subprocess.run(['git','-C',tmp,*(['-c','http.proxy='+addr] if addr else []),*args],input=buf,stdout=subprocess.PIPE,check=True).stdout.decode().strip()
         git('init','-q')
         git('remote','add','origin',remote)
         git('fetch','-q','--depth=1','origin','refs/heads/main')

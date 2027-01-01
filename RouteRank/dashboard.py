@@ -8,7 +8,8 @@ ROOT=Path(__file__).resolve().parent
 TOKEN=secrets.token_hex(24)
 PY=Path(sys.executable)
 if PY.name.lower()=='pythonw.exe': PY=PY.with_name('python.exe')
-MODES={'run','full','reuse','publish','audit','export','subscribe','resume','sync','auto','sync-auto'}
+CHECK='check'
+MODES={'catalog',CHECK,'run','full','reuse','publish','audit','export','subscribe','resume','sync','auto','sync-auto'}
 LOCK=threading.RLock()
 LOG=deque(maxlen=160)
 proc=None
@@ -41,7 +42,10 @@ def snapshot():
     history=[]
     for d in results()[:30]:
         history.append([d.parent.name,len((d/'all-ranked.txt').read_text().splitlines())])
-    return dict(source=source,rows=rows,catalog=catalog,base=BASE,history=history,
+    from network_mode import proxy
+    from history_db import full_due
+    report=ROOT/'source-report.json'
+    return dict(version='3.0',counts={k:len(feeds.get(k,[])) for k in ('quick','latest','all')},weekly=full_due(ROOT),sources=json.loads(report.read_text()) if report.is_file() else {},proxy=proxy(),source=source,rows=rows,catalog=catalog,base=BASE,history=history,
                 config=json.loads((ROOT/'settings.json').read_text(encoding='utf-8-sig')),git=bool(shutil.which('git')))
 def monitor(p):
     try:
@@ -86,7 +90,8 @@ def action(cmd,idx=None):
             else: webbrowser.open(path.as_uri())
             return
         if busy: raise ValueError('已有任务运行中')
-        if cmd not in MODES: raise ValueError('未知操作')
+        if cmd in ('check-sources','check_sources','只检查采集源','只检查源'): cmd=CHECK
+        if cmd not in MODES: raise ValueError('此后台不支持该操作，请退出旧应用后重新启动 RouteRank 3.0')
         if cmd=='resume' and not (ROOT/'active.txt').exists(): raise ValueError('暂无可续测任务')
         if cmd=='publish' and not (ROOT/'BestCF-IP.zip').exists(): raise ValueError('需要先完成一次本地测速或导出')
         if cmd in ('sync','sync-auto','publish') and not shutil.which('git'): raise ValueError('请安装 Git for Windows 后重启应用')
@@ -112,7 +117,7 @@ class API(BaseHTTPRequestHandler):
         return self.headers.get('Host')=='127.0.0.1:'+str(self.server.server_port)
     def do_GET(self):
         if not self.valid() or self.path!='/': return self.send_error(404)
-        self.send((ROOT/'dashboard.html').read_bytes(),'text/html')
+        self.send(self.server.ui,'text/html')
     def do_POST(self):
         if not self.valid() or self.headers.get('X-RouteRank')!=TOKEN or self.headers.get('Origin')!='http://'+self.headers['Host']: return self.send_error(403)
         try:
@@ -134,20 +139,21 @@ class API(BaseHTTPRequestHandler):
             self.send({})
         except Exception as e: self.send({'error':str(e)})
 def start():
-    lock=(ROOT/'dashboard.lock').open('a+')
+    lock=(ROOT/'dashboard-v3.lock').open('a+')
     if os.name=='nt':
         import msvcrt
         lock.seek(0)
         try: msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
         except OSError:
-            url=(ROOT/'dashboard.url.txt').read_text().strip()
+            url=(ROOT/'dashboard-v3.url.txt').read_text().strip()
             if re.fullmatch(r'http://127\.0\.0\.1:\d+/#\w{48}',url): webbrowser.open(url)
             return
     with ThreadingHTTPServer(('127.0.0.1',0),API) as server:
+        server.ui=(ROOT/'dashboard.html').read_bytes()
         url=f'http://127.0.0.1:{server.server_port}/#{TOKEN}'
-        (ROOT/'dashboard.url.txt').write_text(url)
+        (ROOT/'dashboard-v3.url.txt').write_text(url)
         print(url,flush=True)
         if '--test' not in sys.argv: webbrowser.open(url)
         try: server.serve_forever()
-        finally: (ROOT/'dashboard.url.txt').unlink(missing_ok=True)
+        finally: (ROOT/'dashboard-v3.url.txt').unlink(missing_ok=True)
 if __name__=='__main__': start()
