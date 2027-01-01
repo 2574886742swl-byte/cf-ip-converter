@@ -687,12 +687,12 @@
       "name": "CM CloudFlareYes 备用 API",
       "url": "https://addressesapi.090227.xyz/CloudFlareYes",
       "default_port": 443,
-      "enabled": true,
-      "group": "supplemental",
+      "enabled": false,
+      "group": "needs_validation",
       "region": "ALL",
       "isp": "ALL",
       "refresh": "unknown",
-      "note": ""
+      "note": "BestCF lists this fallback API, but the latest live collector audit returned HTTP 500. Retain for later retry; disabled from routine collection until it responds successfully."
     },
     {
       "id": "cm_ip164746_backup",
