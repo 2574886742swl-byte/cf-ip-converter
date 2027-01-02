@@ -2,7 +2,7 @@
 import ipaddress,re,subprocess,tempfile,zipfile,shutil
 from pathlib import Path
 from portal import places
-REMOTE='https://github.com/2574886742swl-byte/cf-ip-converter.git'
+REMOTE='https://github.com/FrostCurrent/cf-ip-converter.git'
 ALLOWED={x[0]+'.txt' for x in places.values()}|{'OTHER.txt','mix.txt','all.txt','top10.txt','top30.txt'}
 from categories import NAMES
 ALLOWED.update({'latest.txt','quick.txt'})
