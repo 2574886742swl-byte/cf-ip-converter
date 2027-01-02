@@ -1,7 +1,7 @@
 """Generate the public Markdown catalog from the exact files in a publication."""
 from portal import places
 
-BASE='https://raw.githubusercontent.com/2574886742swl-byte/cf-ip-converter/main/output/'
+BASE='https://raw.githubusercontent.com/FrostCurrent/cf-ip-converter/main/output/'
 SECTIONS={
  '日常与备用':{'daily':'日常综合 · 最多 50 条，每地区最多 15 条','reserve':'备用 · 最多 50 条，排除 daily 和 mix 中的 IP'},
  '按使用需求':{'latency':'低延迟 · 复测响应时间较短','stable':'稳定 · 复测波动与历史成功率','speed':'短下载 · 正文吞吐量较高','port443':'只用 443 端口'},
